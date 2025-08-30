@@ -5,11 +5,7 @@ let boss: PgBoss | null = null
 
 export async function getMockupBoss(): Promise<PgBoss> {
   if (!boss) {
-    boss = new PgBoss({
-      connectionString: process.env.DATABASE_URL!,
-      schema: 'public',
-      noScheduling: false,
-    })
+    boss = new PgBoss(process.env.DATABASE_URL!)
     
     boss.on('error', (error) => {
       console.error('Mockup PgBoss error:', error)
@@ -47,5 +43,5 @@ export async function addMockupGenerationJob(data: MockupGenerationJob) {
 
 export async function getMockupJobStatus(jobId: string) {
   const boss = await getMockupBoss()
-  return await boss.getJobById(jobId)
+  return await boss.getJobById('mockup-generation', jobId)
 }

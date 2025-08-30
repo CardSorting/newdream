@@ -10,10 +10,7 @@ export async function startMockupWorker() {
   
   console.log('Starting mockup generation worker...')
   
-  await boss.work(MOCKUP_QUEUE_NAMES.MOCKUP_GENERATION, {
-    teamSize: 2,
-    teamConcurrency: 1,
-  }, async (job) => {
+  await boss.work(MOCKUP_QUEUE_NAMES.MOCKUP_GENERATION, async (job) => {
     const { 
       userId, 
       userName, 

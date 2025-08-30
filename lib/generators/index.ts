@@ -1,9 +1,12 @@
-// Export all generator classes
-export { BaseMockupGenerator } from "./base-generator";
-export { GeneralMockupGenerator } from "./general-generator";
+// Import types first
+import { MockupCategory, AspectRatio, MockupContext } from "../../types/mockup";
+
+// Import all generator classes
+import { BaseMockupGenerator } from "./base-generator";
+import { GeneralMockupGenerator } from "./general-generator";
 
 // Accessory generators
-export {
+import {
   PhoneCaseMockupGenerator,
   PinbackButtonGenerator,
   NotebookMockupGenerator,
@@ -14,14 +17,14 @@ export {
 } from "./accessory-generators";
 
 // Apparel generators
-export {
+import {
   ShirtMockupGenerator,
   HoodieMockupGenerator,
   SweatshirtMockupGenerator
 } from "./apparel-generators";
 
 // Print generators
-export {
+import {
   PosterFramedGenerator,
   CanvasGalleryGenerator,
   BusinessCardMockupGenerator,
@@ -29,6 +32,34 @@ export {
 } from "./print-generators";
 
 // Playmat generators
+import {
+  PlaymatProductShowcaseGenerator,
+  PlaymatLifestyleGenerator
+} from "./playmat-generators";
+
+// Export all generator classes
+export { BaseMockupGenerator } from "./base-generator";
+export { GeneralMockupGenerator } from "./general-generator";
+export {
+  PhoneCaseMockupGenerator,
+  PinbackButtonGenerator,
+  NotebookMockupGenerator,
+  MugMockupGenerator,
+  MagnetMockupGenerator,
+  CoastersMockupGenerator,
+  ToteBagMockupGenerator
+} from "./accessory-generators";
+export {
+  ShirtMockupGenerator,
+  HoodieMockupGenerator,
+  SweatshirtMockupGenerator
+} from "./apparel-generators";
+export {
+  PosterFramedGenerator,
+  CanvasGalleryGenerator,
+  BusinessCardMockupGenerator,
+  StickerMockupGenerator
+} from "./print-generators";
 export {
   PlaymatProductShowcaseGenerator,
   PlaymatLifestyleGenerator
@@ -48,6 +79,13 @@ export { MockupCategory, AspectRatio } from "../../types/mockup";
 import { EditingService } from "../../types/mockup";
 
 export function createAllGenerators(editingService: EditingService) {
+  // Import the classes dynamically to avoid circular dependencies
+  const { PhoneCaseMockupGenerator, PinbackButtonGenerator, NotebookMockupGenerator, MugMockupGenerator, MagnetMockupGenerator, CoastersMockupGenerator, ToteBagMockupGenerator } = require("./accessory-generators");
+  const { ShirtMockupGenerator, HoodieMockupGenerator, SweatshirtMockupGenerator } = require("./apparel-generators");
+  const { PosterFramedGenerator, CanvasGalleryGenerator, BusinessCardMockupGenerator, StickerMockupGenerator } = require("./print-generators");
+  const { PlaymatProductShowcaseGenerator, PlaymatLifestyleGenerator } = require("./playmat-generators");
+  const { GeneralMockupGenerator } = require("./general-generator");
+
   return [
     // Accessory generators
     new PhoneCaseMockupGenerator(editingService),
