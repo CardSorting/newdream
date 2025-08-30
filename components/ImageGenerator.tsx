@@ -10,11 +10,23 @@ interface GeneratedImage {
   createdAt: string
 }
 
+interface JobStatus {
+  requestId: string
+  status: 'pending' | 'processing' | 'completed' | 'failed'
+  output?: {
+    success: boolean
+    images: GeneratedImage[]
+    requestId: string
+  }
+  failedReason?: string
+}
+
 export function ImageGenerator() {
   const [prompt, setPrompt] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [images, setImages] = useState<GeneratedImage[]>([])
   const [error, setError] = useState("")
+  const [jobStatus, setJobStatus] = useState<JobStatus | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -26,6 +38,8 @@ export function ImageGenerator() {
 
     setIsLoading(true)
     setError("")
+    setImages([])
+    setJobStatus(null)
 
     try {
       const response = await fetch("/api/generate", {
@@ -38,14 +52,40 @@ export function ImageGenerator() {
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || "Failed to generate images")
+        throw new Error(errorData.error || "Failed to queue image generation")
       }
 
       const data = await response.json()
-      setImages(data.images)
+      const requestId = data.requestId
+
+      setJobStatus({ requestId, status: 'pending' })
+
+      const checkStatus = async () => {
+        try {
+          const statusResponse = await fetch(`/api/jobs/${requestId}`)
+          if (statusResponse.ok) {
+            const status: JobStatus = await statusResponse.json()
+            setJobStatus(status)
+
+            if (status.status === 'completed' && status.output?.images) {
+              setImages(status.output.images)
+              setIsLoading(false)
+            } else if (status.status === 'failed') {
+              setError(status.failedReason || "Image generation failed")
+              setIsLoading(false)
+            } else if (status.status === 'pending' || status.status === 'processing') {
+              setTimeout(checkStatus, 2000)
+            }
+          }
+        } catch (err) {
+          console.error("Error checking job status:", err)
+          setTimeout(checkStatus, 2000)
+        }
+      }
+
+      setTimeout(checkStatus, 1000)
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred")
-    } finally {
       setIsLoading(false)
     }
   }
@@ -73,7 +113,7 @@ export function ImageGenerator() {
           disabled={isLoading}
           className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {isLoading ? "Generating..." : "Generate Images"}
+          {isLoading ? (jobStatus?.status === 'pending' ? "Queuing..." : jobStatus?.status === 'processing' ? "Processing..." : "Generating...") : "Generate Images"}
         </button>
       </form>
 
