@@ -93,7 +93,7 @@ export default function PlaymatMockupGenerator({ userId, userName }: PlaymatMock
   };
 
   const getCategoryDescription = (category: MockupCategory) => {
-    const descriptions = {
+    const descriptions: Partial<Record<MockupCategory, string>> = {
       [MockupCategory.PLAYMAT]: 'Professional gaming playmats for tabletop games'
     };
     return descriptions[category] || '';

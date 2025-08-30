@@ -17,7 +17,7 @@ export async function GET(
     const { requestId } = params
     const boss = await getBoss()
     
-    const jobs = await boss.getJobById(requestId)
+    const jobs = await boss.getJobById(QUEUE_NAMES.IMAGE_GENERATION, requestId)
     
     if (!jobs) {
       return NextResponse.json({ error: "Job not found" }, { status: 404 })
@@ -40,7 +40,7 @@ export async function GET(
       status,
       output: jobOutput,
       completedOn: jobs.completedOn,
-      failedReason: jobs.output?.error,
+      failedReason: (jobOutput as any)?.error,
     })
   } catch (error) {
     console.error("Error checking job status:", error)

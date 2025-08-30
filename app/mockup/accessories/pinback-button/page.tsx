@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "../../../api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import PinbackButtonMockupGenerator from "../../../../components/mockups/PinbackButtonMockupGenerator";
 import ProductNavigation from "../../../../components/mockups/ProductNavigation";
 import { redirect } from "next/navigation";

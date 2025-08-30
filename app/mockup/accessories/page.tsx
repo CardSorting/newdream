@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "../../api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import AccessoryMockupGenerator from "../../../components/mockups/AccessoryMockupGenerator";
 import MockupNavigation from "../../../components/mockups/MockupNavigation";
 import { redirect } from "next/navigation";

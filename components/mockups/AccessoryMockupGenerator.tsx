@@ -101,7 +101,7 @@ export default function AccessoryMockupGenerator({ userId, userName }: Accessory
   };
 
   const getCategoryDescription = (category: MockupCategory) => {
-    const descriptions = {
+    const descriptions: Partial<Record<MockupCategory, string>> = {
       [MockupCategory.PHONE_CASE]: 'Smartphone cases with your design',
       [MockupCategory.PINBACK_BUTTON]: 'Collectible button badges',
       [MockupCategory.NOTEBOOK]: 'Journal and notebook covers',

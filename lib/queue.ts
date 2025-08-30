@@ -7,7 +7,6 @@ export async function getBoss(): Promise<PgBoss> {
     boss = new PgBoss({
       connectionString: process.env.DATABASE_URL!,
       schema: 'public',
-      noScheduling: false,
     })
     
     boss.on('error', (error) => {

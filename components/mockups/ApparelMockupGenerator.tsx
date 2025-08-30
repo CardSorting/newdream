@@ -95,7 +95,7 @@ export default function ApparelMockupGenerator({ userId, userName }: ApparelMock
   };
 
   const getCategoryDescription = (category: MockupCategory) => {
-    const descriptions = {
+    const descriptions: Partial<Record<MockupCategory, string>> = {
       [MockupCategory.T_SHIRT]: 'High-quality cotton t-shirts with your design',
       [MockupCategory.HOODIE]: 'Comfortable pullover hoodies with urban style'
     };

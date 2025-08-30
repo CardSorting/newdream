@@ -59,7 +59,14 @@ export interface MockupGenerator {
   getSupportedAspectRatios(): AspectRatio[];
   getPriority(): number;
   canHandle(context: MockupContext): boolean;
-  getGeneratorInfo(): Record<string, any>;
+  getGeneratorInfo(): {
+    generator_id: string;
+    display_name: string;
+    priority: number;
+    supported_categories: MockupCategory[];
+    supported_aspect_ratios: AspectRatio[];
+    class_name: string;
+  };
 }
 
 export interface EditingService {

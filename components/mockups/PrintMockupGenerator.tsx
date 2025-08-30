@@ -96,7 +96,7 @@ export default function PrintMockupGenerator({ userId, userName }: PrintMockupGe
   };
 
   const getCategoryDescription = (category: MockupCategory) => {
-    const descriptions = {
+    const descriptions: Partial<Record<MockupCategory, string>> = {
       [MockupCategory.POSTER]: 'High-quality framed posters and canvas prints',
       [MockupCategory.STICKER]: 'Vinyl stickers and adhesive products'
     };

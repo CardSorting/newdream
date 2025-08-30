@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "../../api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import PlaymatMockupGenerator from "../../../components/mockups/PlaymatMockupGenerator";
 import MockupNavigation from "../../../components/mockups/MockupNavigation";
 import { redirect } from "next/navigation";

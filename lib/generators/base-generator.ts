@@ -137,7 +137,14 @@ export abstract class BaseMockupGenerator implements MockupGenerator {
     return enhancedPrompt;
   }
 
-  getGeneratorInfo(): Record<string, any> {
+  getGeneratorInfo(): {
+    generator_id: string;
+    display_name: string;
+    priority: number;
+    supported_categories: MockupCategory[];
+    supported_aspect_ratios: AspectRatio[];
+    class_name: string;
+  } {
     return {
       generator_id: this.getGeneratorId(),
       display_name: this.getDisplayName(),
