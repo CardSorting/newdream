@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { mockupService } from '../../../lib/mockup-service';
 import { MockupCategory, AspectRatio } from '../../../types/mockup';
+import { addMockupGenerationJob } from '../../../lib/mockup-queue';
+import { s3Client, bucketName, publicUrl } from '../../../lib/backblaze';
+import { PutObjectCommand } from '@aws-sdk/client-s3';
+import { v4 as uuidv4 } from 'uuid';
 
 export async function POST(request: NextRequest) {
   try {
@@ -41,6 +44,19 @@ export async function POST(request: NextRequest) {
     // Convert image file to buffer
     const imageBuffer = Buffer.from(await imageFile.arrayBuffer());
 
+    // Upload original image to Backblaze
+    const originalImageKey = `original-${uuidv4()}.png`;
+    
+    const uploadCommand = new PutObjectCommand({
+      Bucket: bucketName,
+      Key: originalImageKey,
+      Body: imageBuffer,
+      ContentType: 'image/png',
+      ACL: 'public-read',
+    });
+
+    await s3Client.send(uploadCommand);
+
     // Parse metadata if provided
     let parsedMetadata: Record<string, any> = {};
     if (metadata) {
@@ -51,37 +67,28 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Generate mockup
-    const result = await mockupService.generateMockupWithCategory(
-      category as MockupCategory,
-      aspectRatio as AspectRatio,
+    // Generate unique request ID
+    const requestId = uuidv4();
+
+    // Add job to mockup generation queue
+    const jobId = await addMockupGenerationJob({
+      userId,
+      userName,
+      category: category as MockupCategory,
+      aspectRatio: aspectRatio as AspectRatio,
       prompt,
-      imageBuffer,
-      {
-        user_id: userId,
-        user_name: userName
-      },
-      parsedMetadata
-    );
-
-    if (!result.success) {
-      return NextResponse.json(
-        { error: result.error_message },
-        { status: 500 }
-      );
-    }
-
-    // Convert image buffer to base64 for response
-    const imageBase64 = result.image_bytes?.toString('base64');
-    const imageDataUrl = `data:image/png;base64,${imageBase64}`;
+      originalImageKey,
+      requestId,
+      metadata: parsedMetadata,
+    });
 
     return NextResponse.json({
       success: true,
-      job_id: result.job_id,
-      image_url: result.image_url,
-      image_data: imageDataUrl,
-      generator_id: result.generator_id,
-      metadata: result.metadata
+      job_id: jobId,
+      request_id: requestId,
+      original_image_url: `${publicUrl}/${originalImageKey}`,
+      status: 'queued',
+      message: 'Mockup generation job has been queued'
     });
 
   } catch (error) {
@@ -96,14 +103,13 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   try {
     // Return available categories and aspect ratios
-    const categories = mockupService.getAvailableCategories();
-    const aspectRatios = mockupService.getAvailableAspectRatios();
-    const generatorInfo = mockupService.getGeneratorInfo();
+    const categories = Object.values(MockupCategory);
+    const aspectRatios = Object.values(AspectRatio);
 
     return NextResponse.json({
       categories,
       aspectRatios,
-      generators: generatorInfo
+      message: 'Mockup generation service is available'
     });
   } catch (error) {
     console.error('Error getting mockup info:', error);

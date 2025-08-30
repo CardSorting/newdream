@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { MockupCategory, AspectRatio } from '../../types/mockup';
 
 interface MagnetMockupGeneratorProps {
@@ -22,7 +22,37 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
+  const [originalImageUrl, setOriginalImageUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Poll for job status when generating
+  useEffect(() => {
+    if (!isGenerating || !requestId) return;
+
+    const pollInterval = setInterval(async () => {
+      try {
+        const response = await fetch(`/api/mockup/${requestId}`);
+        const result = await response.json();
+
+        if (result.success && result.status === 'completed') {
+          setIsGenerating(false);
+          setGeneratedImage(result.mockup.mockupImageUrl);
+          setError(null);
+          clearInterval(pollInterval);
+        } else if (result.success && result.status === 'failed') {
+          setIsGenerating(false);
+          setError('Mockup generation failed');
+          clearInterval(pollInterval);
+        }
+        // Continue polling if status is 'created', 'active', etc.
+      } catch (err) {
+        console.error('Error polling job status:', err);
+      }
+    }, 2000); // Poll every 2 seconds
+
+    return () => clearInterval(pollInterval);
+  }, [isGenerating, requestId]);
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -44,6 +74,8 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
     setIsGenerating(true);
     setError(null);
     setGeneratedImage(null);
+    setRequestId(null);
+    setOriginalImageUrl(null);
 
     try {
       const formData = new FormData();
@@ -65,14 +97,14 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
         throw new Error(result.error || 'Failed to generate mockup');
       }
 
-      if (result.success && result.image_data) {
-        setGeneratedImage(result.image_data);
+      if (result.success) {
+        setRequestId(result.request_id);
+        setOriginalImageUrl(result.original_image_url);
       } else {
-        throw new Error('No image generated');
+        throw new Error('Failed to queue mockup generation');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
       setIsGenerating(false);
     }
   };
@@ -82,7 +114,9 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
     setPreviewUrl(null);
     setGeneratedImage(null);
     setError(null);
-    setPrompt('');
+    setRequestId(null);
+    setOriginalImageUrl(null);
+    setIsGenerating(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -190,6 +224,17 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
             </div>
           )}
 
+          {originalImageUrl && (
+            <div className="bg-white p-6 rounded-lg shadow-sm border">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Uploaded Image</h3>
+              <img
+                src={originalImageUrl}
+                alt="Uploaded"
+                className="w-full h-64 object-contain border border-gray-200 rounded-md"
+              />
+            </div>
+          )}
+
           {generatedImage && (
             <div className="bg-white p-6 rounded-lg shadow-sm border">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Generated Magnet Mockup</h3>
@@ -214,6 +259,9 @@ export default function MagnetMockupGenerator({ userId, userName }: MagnetMockup
             <div className="bg-white p-6 rounded-lg shadow-sm border text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
               <p className="text-gray-600">Creating your magnet mockup...</p>
+              {requestId && (
+                <p className="text-sm text-gray-500 mt-2">Request ID: {requestId}</p>
+              )}
             </div>
           )}
         </div>

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "worker": "tsx scripts/start-worker.ts"
+    "worker": "tsx scripts/start-worker.ts",
+    "mockup-worker": "tsx scripts/start-mockup-worker.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.10.0",

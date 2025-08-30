@@ -46,6 +46,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   images        Image[]
+  mockups       Mockup[]
 }
 
 model VerificationToken {
@@ -63,4 +64,20 @@ model Image {
   imageUrl  String
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Mockup {
+  id               String   @id @default(cuid())
+  userId           String
+  category         String
+  aspectRatio      String
+  prompt           String
+  originalImageUrl String
+  mockupImageUrl   String
+  generatorId      String
+  jobId            String?
+  requestId        String
+  metadata         Json     @default("{}")
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
