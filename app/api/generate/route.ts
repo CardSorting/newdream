@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
 import { genAI } from "@/lib/genai"
-import { s3Client, bucketName } from "@/lib/backblaze"
+import { s3Client, bucketName, publicUrl } from "@/lib/backblaze"
 import { PutObjectCommand } from "@aws-sdk/client-s3"
 import { prisma } from "@/lib/prisma"
 import { v4 as uuidv4 } from "uuid"
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       await s3Client.send(uploadCommand)
 
       // Construct public URL
-      const imageUrl = `https://f003.backblazeb2.com/file/${bucketName}/${filename}`
+      const imageUrl = `${publicUrl}/${filename}`
 
       // Save to database
       const image = await prisma.image.create({

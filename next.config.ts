@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'f003.backblazeb2.com',
+        hostname: process.env.B2_PUBLIC_URL ? new URL(process.env.B2_PUBLIC_URL).hostname : 'f005.backblazeb2.com',
       },
     ],
   },
