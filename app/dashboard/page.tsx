@@ -24,7 +24,7 @@ export default async function Dashboard() {
 
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 py-6 sm:px-0">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/generate"
               className="block p-6 bg-white rounded-lg shadow hover:shadow-lg transition-shadow"
@@ -46,6 +46,18 @@ export default async function Dashboard() {
               </h2>
               <p className="text-gray-600">
                 View all your generated images
+              </p>
+            </Link>
+
+            <Link
+              href="/mockup"
+              className="block p-6 bg-white rounded-lg shadow hover:shadow-lg transition-shadow"
+            >
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">
+                Product Mockups
+              </h2>
+              <p className="text-gray-600">
+                Create product mockups from your artwork
               </p>
             </Link>
           </div>

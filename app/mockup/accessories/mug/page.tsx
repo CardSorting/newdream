@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import MugMockupGenerator from "../../../../components/mockups/MugMockupGenerator";
 import ProductNavigation from "../../../../components/mockups/ProductNavigation";
+import { AuthButton } from "../../../../components/AuthButton";
 import { redirect } from "next/navigation";
 
 export default async function MugMockupPage() {
