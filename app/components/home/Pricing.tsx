@@ -2,15 +2,15 @@ import Link from "next/link"
 
 export default function Pricing() {
   const popularProducts = [
-    { name: "T-Shirts", emoji: "👕", description: "Classic unisex tees", gradient: "from-blue-500 to-indigo-600" },
-    { name: "Mugs", emoji: "☕", description: "11oz ceramic mugs", gradient: "from-purple-500 to-pink-600" },
-    { name: "Phone Cases", emoji: "📱", description: "Protective phone covers", gradient: "from-cyan-500 to-blue-600" },
-    { name: "Posters", emoji: "🖼️", description: "High-quality art prints", gradient: "from-emerald-500 to-teal-600" },
-    { name: "Hoodies", emoji: "🧥", description: "Premium pullover hoodies", gradient: "from-indigo-500 to-purple-600" },
-    { name: "Stickers", emoji: "🏷️", description: "Vinyl die-cut stickers", gradient: "from-pink-500 to-rose-600" },
-    { name: "Tote Bags", emoji: "👜", description: "Eco-friendly canvas bags", gradient: "from-teal-500 to-cyan-600" },
-    { name: "Notebooks", emoji: "📓", description: "Spiral-bound journals", gradient: "from-orange-500 to-amber-600" },
-    { name: "Gaming Playmats", emoji: "🎲", description: "Large gaming mouse pads", gradient: "from-red-500 to-pink-600" },
+    { name: "T-Shirts", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=80&h=80&fit=crop&auto=format", description: "Classic unisex tees", gradient: "from-blue-500 to-indigo-600" },
+    { name: "Mugs", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=80&h=80&fit=crop&auto=format", description: "11oz ceramic mugs", gradient: "from-purple-500 to-pink-600" },
+    { name: "Phone Cases", image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=80&h=80&fit=crop&auto=format", description: "Protective phone covers", gradient: "from-cyan-500 to-blue-600" },
+    { name: "Posters", image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=80&h=80&fit=crop&auto=format", description: "High-quality art prints", gradient: "from-emerald-500 to-teal-600" },
+    { name: "Hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=80&h=80&fit=crop&auto=format", description: "Premium pullover hoodies", gradient: "from-indigo-500 to-purple-600" },
+    { name: "Stickers", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=80&h=80&fit=crop&auto=format", description: "Vinyl die-cut stickers", gradient: "from-pink-500 to-rose-600" },
+    { name: "Tote Bags", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=80&h=80&fit=crop&auto=format", description: "Eco-friendly canvas bags", gradient: "from-teal-500 to-cyan-600" },
+    { name: "Notebooks", image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=80&h=80&fit=crop&auto=format", description: "Spiral-bound journals", gradient: "from-orange-500 to-amber-600" },
+    { name: "Gaming Playmats", image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=80&h=80&fit=crop&auto=format", description: "Large gaming mouse pads", gradient: "from-red-500 to-pink-600" },
   ]
 
   return (
@@ -50,8 +50,12 @@ export default function Pricing() {
               {/* Content */}
               <div className="relative z-10 text-center">
                 {/* Product Icon */}
-                <div className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-br ${product.gradient} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <span className="text-3xl text-white filter drop-shadow-sm">{product.emoji}</span>
+                <div className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-br ${product.gradient} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 overflow-hidden`}>
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-16 h-16 object-cover rounded-xl"
+                  />
                 </div>
 
                 {/* Product Name */}

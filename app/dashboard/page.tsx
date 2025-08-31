@@ -15,7 +15,7 @@ export default async function Dashboard() {
       title: 'Generate Images',
       description: 'Create stunning AI-powered artwork with custom prompts',
       href: '/generate',
-      icon: '✨',
+      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=64&h=64&fit=crop&auto=format',
       gradient: 'from-purple-500 to-pink-500',
       bgGradient: 'from-purple-50 to-pink-50'
     },
@@ -23,7 +23,7 @@ export default async function Dashboard() {
       title: 'My Gallery',
       description: 'Browse and manage your collection of generated images',
       href: '/gallery',
-      icon: '🎨',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=64&h=64&fit=crop&auto=format',
       gradient: 'from-blue-500 to-cyan-500',
       bgGradient: 'from-blue-50 to-cyan-50'
     },
@@ -31,7 +31,7 @@ export default async function Dashboard() {
       title: 'Product Mockups',
       description: 'Transform your art into professional product designs',
       href: '/mockup',
-      icon: '📱',
+      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=64&h=64&fit=crop&auto=format',
       gradient: 'from-emerald-500 to-teal-500',
       bgGradient: 'from-emerald-50 to-teal-50'
     }
@@ -70,8 +70,12 @@ export default async function Dashboard() {
                 {/* Content */}
                 <div className="relative p-8">
                   {/* Icon */}
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r ${card.gradient} text-white shadow-lg mb-6 group-hover:scale-110 transition-all duration-300`}>
-                    <span className="text-2xl">{card.icon}</span>
+                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r ${card.gradient} shadow-lg mb-6 group-hover:scale-110 transition-all duration-300 overflow-hidden`}>
+                    <img 
+                      src={card.image} 
+                      alt={card.title}
+                      className="w-12 h-12 object-cover rounded-xl"
+                    />
                   </div>
 
                   {/* Text Content */}

@@ -73,8 +73,14 @@ export default function CTA() {
           </Link>
           
           <div className="text-center text-purple-200">
-            <div className="text-sm mb-1">⚡ Setup in under 5 minutes</div>
-            <div className="text-sm">💳 No credit card required</div>
+            <div className="flex items-center justify-center space-x-2 text-sm mb-1">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=16&h=16&fit=crop&auto=format" alt="Fast setup" className="w-4 h-4 rounded-full" />
+              <span>Setup in under 5 minutes</span>
+            </div>
+            <div className="flex items-center justify-center space-x-2 text-sm">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=16&h=16&fit=crop&auto=format" alt="No credit card" className="w-4 h-4 rounded-full" />
+              <span>No credit card required</span>
+            </div>
           </div>
         </div>
 

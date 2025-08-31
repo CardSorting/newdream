@@ -12,7 +12,7 @@ const products = [
     path: '/mockup/accessories/phone-case',
     description: 'Custom phone cases for iPhone and Android',
     price: '$15.99',
-    image: '📱',
+    image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=48&h=48&fit=crop&auto=format',
     color: 'bg-blue-500',
     tags: ['Phone', 'Case', 'Protection'],
     popular: true
@@ -24,7 +24,7 @@ const products = [
     path: '/mockup/accessories/mug',
     description: 'Ceramic mugs with your custom design',
     price: '$12.99',
-    image: '☕',
+    image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=48&h=48&fit=crop&auto=format',
     color: 'bg-orange-500',
     tags: ['Mug', 'Coffee', 'Ceramic'],
     popular: true
@@ -36,7 +36,7 @@ const products = [
     path: '/mockup/accessories/magnet',
     description: 'High-quality magnetic designs',
     price: '$4.99',
-    image: '🧲',
+    image: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=48&h=48&fit=crop&auto=format',
     color: 'bg-red-500',
     tags: ['Magnet', 'Fridge', 'Decal']
   },
@@ -47,7 +47,7 @@ const products = [
     path: '/mockup/accessories/coasters',
     description: 'Protect surfaces with style',
     price: '$8.99',
-    image: '🍷',
+    image: 'https://images.unsplash.com/photo-1574085733277-851d9d856a5a?w=48&h=48&fit=crop&auto=format',
     color: 'bg-amber-500',
     tags: ['Coaster', 'Cork', 'Protection']
   },
@@ -58,7 +58,7 @@ const products = [
     path: '/mockup/accessories/tote-bag',
     description: 'Eco-friendly shopping companion',
     price: '$18.99',
-    image: '👜',
+    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=48&h=48&fit=crop&auto=format',
     color: 'bg-green-500',
     tags: ['Tote', 'Canvas', 'Eco-friendly']
   },
@@ -69,7 +69,7 @@ const products = [
     path: '/mockup/accessories/notebook',
     description: 'Personalized notebooks for creativity',
     price: '$9.99',
-    image: '📓',
+    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=48&h=48&fit=crop&auto=format',
     color: 'bg-purple-500',
     tags: ['Notebook', 'Spiral', 'Paper']
   },
@@ -93,7 +93,7 @@ const products = [
     path: '/mockup/apparel/t-shirt',
     description: 'Premium cotton t-shirts',
     price: '$24.99',
-    image: '👕',
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=48&h=48&fit=crop&auto=format',
     color: 'bg-indigo-500',
     tags: ['T-Shirt', 'Cotton', 'Casual'],
     popular: true

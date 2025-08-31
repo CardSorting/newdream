@@ -9,25 +9,25 @@ const mockupCategories = [
     name: 'Accessories',
     path: '/mockup/accessories',
     description: 'Phone cases, mugs, magnets, and more',
-    icon: '📱'
+    image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=40&h=40&fit=crop&auto=format'
   },
   {
     name: 'Apparel',
     path: '/mockup/apparel',
     description: 'T-shirts, hoodies, and clothing',
-    icon: '👕'
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=40&h=40&fit=crop&auto=format'
   },
   {
     name: 'Print',
     path: '/mockup/print',
     description: 'Posters, stickers, and prints',
-    icon: '🖼️'
+    image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=40&h=40&fit=crop&auto=format'
   },
   {
     name: 'Playmats',
     path: '/mockup/playmats',
     description: 'Gaming playmats and tabletop accessories',
-    icon: '🎲'
+    image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=40&h=40&fit=crop&auto=format'
   }
 ];
 
@@ -54,12 +54,16 @@ export default function MockupNavigation() {
                 <div className={`absolute inset-0 bg-gradient-to-br ${isActive ? 'from-purple-50/50 to-pink-50/50' : 'from-slate-50/50 to-white/50'} transition-opacity duration-300`}></div>
                 
                 {/* Icon */}
-                <div className={`relative z-10 w-10 h-10 rounded-xl flex items-center justify-center mr-3 transition-all duration-300 ${
+                <div className={`relative z-10 w-10 h-10 rounded-xl flex items-center justify-center mr-3 transition-all duration-300 overflow-hidden ${
                   isActive 
-                    ? 'bg-gradient-to-r from-purple-400 to-pink-400 text-white shadow-lg' 
-                    : 'bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-400 group-hover:text-white'
+                    ? 'bg-gradient-to-r from-purple-400 to-pink-400 shadow-lg' 
+                    : 'bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-400'
                 }`}>
-                  <span className="text-lg">{category.icon}</span>
+                  <img 
+                    src={category.image} 
+                    alt={category.name}
+                    className="w-8 h-8 object-cover rounded-lg"
+                  />
                 </div>
                 
                 <div className="relative z-10 hidden sm:block">

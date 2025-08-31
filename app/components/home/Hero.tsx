@@ -36,13 +36,24 @@ export default function Hero() {
 
           {/* Product showcase icons */}
           <div className="flex justify-center items-center space-x-6 mb-12 text-4xl">
-            {['👕', '☕', '📱', '🖼️', '👜', '📔'].map((emoji, index) => (
+            {[
+              { image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=64&h=64&fit=crop&auto=format", alt: "T-shirt" },
+              { image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=64&h=64&fit=crop&auto=format", alt: "Mug" },
+              { image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=64&h=64&fit=crop&auto=format", alt: "Phone case" },
+              { image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=64&h=64&fit=crop&auto=format", alt: "Poster frame" },
+              { image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=64&h=64&fit=crop&auto=format", alt: "Bag" },
+              { image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=64&h=64&fit=crop&auto=format", alt: "Notebook" }
+            ].map((product, index) => (
               <div 
                 key={index}
-                className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 border border-white/20"
+                className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 border border-white/20 overflow-hidden"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <span className="filter drop-shadow-lg">{emoji}</span>
+                <img 
+                  src={product.image} 
+                  alt={product.alt}
+                  className="w-12 h-12 object-cover rounded-xl filter drop-shadow-lg"
+                />
               </div>
             ))}
           </div>
