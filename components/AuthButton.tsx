@@ -1,6 +1,7 @@
 "use client"
 
-import { useSession, signIn, signOut } from "next-auth/react"
+import { useSession, signIn } from "next-auth/react"
+import UserMenu from "./navigation/UserMenu"
 
 export function AuthButton() {
   const { data: session, status } = useSession()
@@ -10,19 +11,7 @@ export function AuthButton() {
   }
 
   if (session) {
-    return (
-      <div className="flex items-center space-x-4">
-        <span className="text-sm text-gray-700">
-          Welcome, {session.user?.name || session.user?.email}
-        </span>
-        <button
-          onClick={() => signOut({ callbackUrl: "/" })}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
-        >
-          Sign Out
-        </button>
-      </div>
-    )
+    return <UserMenu />
   }
 
   return (
