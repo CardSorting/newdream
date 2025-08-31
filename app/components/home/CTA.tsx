@@ -21,39 +21,39 @@ export default function CTA() {
 
         <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
           <span className="bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
-            Turn Your Creativity Into
+            Unleash Your
           </span>
           <br />
           <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
-            Profitable Business
+            Creative Vision
           </span>
         </h2>
 
         <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
-          Join <span className="text-purple-300 font-bold">10,000+ creators</span> who are already earning from their AI art. 
+          Transform your ideas into <span className="text-purple-300 font-bold">stunning visual art</span> in seconds. 
           <br className="hidden sm:block" />
-          Start your print-on-demand empire today — completely free.
+          Create, experiment, and bring your imagination to life — completely free.
         </p>
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12 max-w-3xl mx-auto">
           <div className="text-center">
             <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
-              $2.5M+
+              100k+
             </div>
-            <div className="text-sm text-purple-200">Creator Earnings</div>
+            <div className="text-sm text-purple-200">Images Generated</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent mb-2">
-              50k+
+              15+
             </div>
-            <div className="text-sm text-purple-200">Products Sold</div>
+            <div className="text-sm text-purple-200">Product Mockups</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-2">
-              180+
+              24/7
             </div>
-            <div className="text-sm text-purple-200">Countries Reached</div>
+            <div className="text-sm text-purple-200">Creative Freedom</div>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export default function CTA() {
             className="group relative bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 text-white hover:from-purple-700 hover:via-pink-700 hover:to-red-700 px-10 py-5 rounded-2xl text-xl font-bold transition-all duration-300 shadow-2xl hover:shadow-purple-500/30 hover:scale-105 border border-white/20"
           >
             <span className="relative z-10 flex items-center space-x-2">
-              <span>Start Creating & Earning</span>
+              <span>Start Creating Today</span>
               <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -85,15 +85,15 @@ export default function CTA() {
               {'★'.repeat(5)}
             </div>
             <p className="text-purple-100 italic text-lg leading-relaxed mb-4">
-              "I went from zero design experience to earning $3,000/month in just 2 months. The AI does the heavy lifting, I just focus on marketing!"
+              "I went from zero design experience to creating artwork I'm genuinely proud of. The AI brings my wildest ideas to life in ways I never thought possible!"
             </p>
             <div className="flex items-center justify-center space-x-3">
               <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
-                S
+                M
               </div>
               <div className="text-left">
-                <div className="text-white font-semibold">Sarah Chen</div>
-                <div className="text-purple-300 text-sm">Digital Nomad & Creator</div>
+                <div className="text-white font-semibold">Maya Rodriguez</div>
+                <div className="text-purple-300 text-sm">Visual Artist & Designer</div>
               </div>
             </div>
           </div>
