@@ -5,9 +5,9 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     category: string;
-  };
+  }>;
 }
 
 export default async function DynamicCategoryPage({ params }: CategoryPageProps) {
@@ -17,14 +17,16 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
     redirect("/auth/signin");
   }
 
+  const resolvedParams = await params;
+
   // Find the category configuration
-  const category = getCategoryById(params.category);
+  const category = getCategoryById(resolvedParams.category);
 
   if (!category) {
     notFound();
   }
 
-  const products = getProductsByCategory(params.category);
+  const products = getProductsByCategory(resolvedParams.category);
 
   return (
     <div className="min-h-screen bg-gray-50">

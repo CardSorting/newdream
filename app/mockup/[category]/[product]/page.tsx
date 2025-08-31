@@ -22,10 +22,10 @@ const generators = {
 };
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     category: string;
     product: string;
-  };
+  }>;
 }
 
 export default async function DynamicProductPage({ params }: ProductPageProps) {
@@ -35,9 +35,11 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
     redirect("/auth/signin");
   }
 
+  const resolvedParams = await params;
+
   // Find the product configuration
-  const product = getProductById(params.product);
-  const category = getCategoryById(params.category);
+  const product = getProductById(resolvedParams.product);
+  const category = getCategoryById(resolvedParams.category);
 
   if (!product || !category) {
     notFound();

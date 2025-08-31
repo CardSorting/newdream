@@ -2,24 +2,23 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { getProductsByCategory } from '@/lib/product-config';
 
-const productCategories = [
+// Initialize categories with dynamic subcategories
+const getCategoriesWithProducts = () => [
   {
     id: 'accessories',
     name: 'Accessories',
     description: 'Personalized everyday items',
     icon: '🎨',
     color: 'from-blue-500 to-purple-600',
-    path: '/products',
+    path: '/products/accessories',
     productCount: 7,
     popular: true,
-    subcategories: [
-      { name: 'Phone Cases', path: '/mockup/accessories/phone-case' },
-      { name: 'Coffee Mugs', path: '/mockup/accessories/mug' },
-      { name: 'Fridge Magnets', path: '/mockup/accessories/magnet' },
-      { name: 'Tote Bags', path: '/mockup/accessories/tote-bag' },
-      { name: 'Notebooks', path: '/mockup/accessories/notebook' }
-    ]
+    subcategories: getProductsByCategory('accessories').map(product => ({
+      name: product.name,
+      path: product.path
+    }))
   },
   {
     id: 'apparel',
@@ -27,14 +26,13 @@ const productCategories = [
     description: 'Clothing and wearable items',
     icon: '👕',
     color: 'from-purple-500 to-pink-600',
-    path: '/products',
+    path: '/products/apparel',
     productCount: 3,
     popular: true,
-    subcategories: [
-      { name: 'T-Shirts', path: '/mockup/apparel/t-shirt' },
-      { name: 'Hoodies', path: '/mockup/apparel/hoodie' },
-      { name: 'Sweatshirts', path: '/mockup/apparel/sweatshirt' }
-    ]
+    subcategories: getProductsByCategory('apparel').map(product => ({
+      name: product.name,
+      path: product.path
+    }))
   },
   {
     id: 'print',
@@ -42,14 +40,13 @@ const productCategories = [
     description: 'Paper and printed materials',
     icon: '🖨️',
     color: 'from-pink-500 to-red-600',
-    path: '/products',
+    path: '/products/print',
     productCount: 3,
     popular: true,
-    subcategories: [
-      { name: 'Wall Posters', path: '/mockup/print/poster' },
-      { name: 'Vinyl Stickers', path: '/mockup/print/sticker' },
-      { name: 'Business Cards', path: '/mockup/print/business-card' }
-    ]
+    subcategories: getProductsByCategory('print').map(product => ({
+      name: product.name,
+      path: product.path
+    }))
   },
   {
     id: 'playmats',
@@ -57,17 +54,19 @@ const productCategories = [
     description: 'Gaming and tabletop surfaces',
     icon: '🎮',
     color: 'from-green-500 to-blue-600',
-    path: '/products',
+    path: '/products/playmats',
     productCount: 1,
-    subcategories: [
-      { name: 'Gaming Playmats', path: '/mockup/playmats/gaming' }
-    ]
+    subcategories: getProductsByCategory('playmats').map(product => ({
+      name: product.name,
+      path: product.path
+    }))
   }
 ];
 
-const featuredCategories = productCategories.filter(cat => cat.popular);
+const featuredCategories = getCategoriesWithProducts().filter(cat => cat.popular);
 
 export default function ProductsMegaMenu() {
+  const productCategories = getCategoriesWithProducts();
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);

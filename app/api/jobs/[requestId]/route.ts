@@ -5,7 +5,7 @@ import { getBoss, QUEUE_NAMES } from "@/lib/queue"
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { requestId: string } }
+  { params }: { params: Promise<{ requestId: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -14,7 +14,7 @@ export async function GET(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
-    const { requestId } = params
+    const { requestId } = await params
     const boss = await getBoss()
     
     const jobs = await boss.getJobById(QUEUE_NAMES.IMAGE_GENERATION, requestId)

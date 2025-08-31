@@ -39,8 +39,16 @@ export default function ProductsPage() {
             {popularProducts.map((product) => (
               <div key={product.id} className="group block">
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                  <div className={`${product.color} p-6 text-center group-hover:scale-105 transition-transform duration-300`}>
-                    <div className="text-4xl mb-2">{product.image}</div>
+                  <div className={`${product.color} p-6 text-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
+                    {product.image.startsWith('http') ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-16 object-cover rounded mb-2"
+                      />
+                    ) : (
+                      <div className="text-4xl mb-2">{product.image}</div>
+                    )}
                     <div className="text-white text-xs font-medium">{product.category}</div>
                   </div>
                   <div className="p-6">
@@ -72,8 +80,16 @@ export default function ProductsPage() {
             {products.map((product) => (
               <div key={product.id} className="group block">
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <div className={`${product.color} p-6 text-center`}>
-                    <div className="text-3xl mb-2">{product.image}</div>
+                  <div className={`${product.color} p-6 text-center relative overflow-hidden`}>
+                    {product.image.startsWith('http') ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-16 object-cover rounded mb-2"
+                      />
+                    ) : (
+                      <div className="text-3xl mb-2">{product.image}</div>
+                    )}
                     <div className="text-white text-xs font-medium">{product.category}</div>
                   </div>
                   <div className="p-4">
