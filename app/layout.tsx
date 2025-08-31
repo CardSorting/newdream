@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Image Generator",
-  description: "Generate images using Google GenAI",
+  title: "AI Print on Demand - Turn AI Art into Real Products",
+  description: "Create stunning AI artwork and instantly transform it into physical products. T-shirts, mugs, posters, phone cases and more. Zero inventory, maximum creativity. Start your print-on-demand business today.",
 };
 
 export default function RootLayout({

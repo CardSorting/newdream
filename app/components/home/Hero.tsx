@@ -2,32 +2,99 @@ import Link from "next/link"
 
 export default function Hero() {
   return (
-    <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 py-24 overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.3),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(236,72,153,0.2),transparent_50%)]"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Generate Stunning Images with <span className="text-blue-600">AI</span>
+          {/* Badge */}
+          <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-300/30 rounded-full px-6 py-2 mb-8 backdrop-blur-sm">
+            <div className="w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full animate-pulse"></div>
+            <span className="text-purple-200 text-sm font-medium">AI-Powered Print on Demand</span>
+          </div>
+
+          {/* Main heading */}
+          <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <span className="bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
+              Turn AI Art Into
+            </span>
+            <br />
+            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+              Real Products
+            </span>
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Transform your ideas into beautiful, professional images using Google GenAI powered by Imagen 4.0. 
-            Create marketing materials, social media content, and artwork in seconds.
+
+          {/* Subheading */}
+          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+            Create stunning AI artwork and instantly transform it into physical products. 
+            <span className="text-purple-300"> T-shirts, mugs, posters, phone cases</span> and more — 
+            with zero inventory, zero risk, and maximum creativity.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+          {/* Product showcase icons */}
+          <div className="flex justify-center items-center space-x-6 mb-12 text-4xl">
+            {['👕', '☕', '📱', '🖼️', '👜', '📔'].map((emoji, index) => (
+              <div 
+                key={index}
+                className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 border border-white/20"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <span className="filter drop-shadow-lg">{emoji}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/auth/signin"
-              className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-3 rounded-lg text-lg font-medium transition-colors"
+              className="group relative bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 text-white hover:from-purple-700 hover:via-pink-700 hover:to-red-700 px-10 py-4 rounded-2xl text-lg font-bold transition-all duration-300 shadow-2xl hover:shadow-purple-500/25 hover:scale-105 border border-white/20"
             >
-              Start Creating Free
+              <span className="relative z-10">Start Creating & Selling</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
             </Link>
+            
             <Link
               href="#features"
-              className="border border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 rounded-lg text-lg font-medium transition-colors"
+              className="group relative bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 px-10 py-4 rounded-2xl text-lg font-medium transition-all duration-300 border border-white/30 hover:border-white/50 hover:scale-105"
             >
-              Learn More
+              <span className="flex items-center space-x-2">
+                <span>See How It Works</span>
+                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
             </Link>
+          </div>
+
+          {/* Social proof */}
+          <div className="mt-16 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-purple-200">
+            <div className="flex items-center space-x-2">
+              <div className="flex -space-x-2">
+                {[1,2,3,4].map(i => (
+                  <div key={i} className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full border-2 border-slate-900 flex items-center justify-center text-xs text-white font-bold">
+                    {String.fromCharCode(64 + i)}
+                  </div>
+                ))}
+              </div>
+              <span className="text-sm">1,000+ creators earning</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="flex text-yellow-400">
+                {'★'.repeat(5)}
+              </div>
+              <span className="text-sm">4.9/5 creator satisfaction</span>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Floating elements */}
+      <div className="absolute top-1/4 left-10 w-20 h-20 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-xl animate-pulse"></div>
+      <div className="absolute bottom-1/4 right-10 w-32 h-32 bg-gradient-to-br from-pink-400/20 to-red-400/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
     </section>
   )
 }
