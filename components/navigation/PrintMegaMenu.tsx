@@ -2,36 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-
-const print = [
-  {
-    id: 'poster',
-    name: 'Wall Poster',
-    path: '/mockup/print/poster',
-    description: 'High-quality wall art prints',
-    image: '🖼️',
-    color: 'bg-yellow-500',
-    popular: true
-  },
-  {
-    id: 'sticker',
-    name: 'Vinyl Sticker',
-    path: '/mockup/print/sticker',
-    description: 'Durable vinyl stickers',
-    image: '🏷️',
-    color: 'bg-green-600'
-  },
-  {
-    id: 'business-card',
-    name: 'Business Card',
-    path: '/mockup/print/business-card',
-    description: 'Professional business cards',
-    image: '💼',
-    color: 'bg-slate-600'
-  }
-];
-
-const featuredPrint = print.filter(item => item.popular);
+import { getProductsByCategory } from '@/lib/product-config';
 
 export default function PrintMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,6 +30,10 @@ export default function PrintMegaMenu() {
       }
     };
   }, []);
+
+  // Get print items from centralized config
+  const print = getProductsByCategory('print');
+  const featuredPrint = print.filter(item => item.popular);
 
   return (
     <div
@@ -154,7 +129,7 @@ export default function PrintMegaMenu() {
                 <span className="text-xs font-medium">Create custom prints</span>
               </div>
               <Link
-                href="/mockup/print"
+                href="/products/print"
                 className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-xs font-semibold transition-colors"
               >
                 View All

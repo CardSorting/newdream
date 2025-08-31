@@ -2,69 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-
-const accessories = [
-  {
-    id: 'phone-case',
-    name: 'Phone Case',
-    path: '/mockup/accessories/phone-case',
-    description: 'Custom phone cases for iPhone and Android',
-    image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-blue-500',
-    popular: true
-  },
-  {
-    id: 'mug',
-    name: 'Coffee Mug',
-    path: '/mockup/accessories/mug',
-    description: 'Ceramic mugs with your custom design',
-    image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-orange-500',
-    popular: true
-  },
-  {
-    id: 'magnet',
-    name: 'Fridge Magnet',
-    path: '/mockup/accessories/magnet',
-    description: 'High-quality magnetic designs',
-    image: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-red-500'
-  },
-  {
-    id: 'coaster',
-    name: 'Cork Coaster',
-    path: '/mockup/accessories/coasters',
-    description: 'Protect surfaces with style',
-    image: 'https://images.unsplash.com/photo-1574085733277-851d9d856a5a?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-amber-500'
-  },
-  {
-    id: 'tote-bag',
-    name: 'Tote Bag',
-    path: '/mockup/accessories/tote-bag',
-    description: 'Eco-friendly shopping companion',
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-green-500'
-  },
-  {
-    id: 'notebook',
-    name: 'Spiral Notebook',
-    path: '/mockup/accessories/notebook',
-    description: 'Personalized notebooks for creativity',
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-purple-500'
-  },
-  {
-    id: 'pinback-button',
-    name: 'Pinback Button',
-    path: '/mockup/accessories/pinback-button',
-    description: 'Collectible pin designs',
-    image: '🖇️',
-    color: 'bg-pink-500'
-  }
-];
-
-const featuredAccessories = accessories.filter(item => item.popular);
+import { getProductsByCategory, getPopularProducts } from '@/lib/product-config';
 
 export default function AccessoriesMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -92,6 +30,10 @@ export default function AccessoriesMegaMenu() {
       }
     };
   }, []);
+
+  // Get accessories from centralized config
+  const accessories = getProductsByCategory('accessories');
+  const featuredAccessories = accessories.filter(item => item.popular);
 
   return (
     <div
@@ -189,7 +131,7 @@ export default function AccessoriesMegaMenu() {
                 <span className="text-xs font-medium">Create custom accessories</span>
               </div>
               <Link
-                href="/mockup/accessories"
+                href="/products/accessories"
                 className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-xs font-semibold transition-colors"
               >
                 View All

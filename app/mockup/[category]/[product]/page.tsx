@@ -2,8 +2,6 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { getProductById, getCategoryById } from "@/lib/mockup-config";
 import { notFound, redirect } from "next/navigation";
-import { AuthButton } from "@/components/AuthButton";
-import ProductNavigation from "@/components/mockups/ProductNavigation";
 
 // Dynamic import for all mockup generators
 const generators = {
@@ -50,17 +48,6 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Main Site Header */}
-      <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-6">
-            <h1 className="text-2xl font-bold text-gray-900">AI Image Generator</h1>
-            <AuthButton />
-          </div>
-        </div>
-      </header>
-
-      <ProductNavigation />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">{product.name} Mockups</h1>
@@ -90,7 +77,8 @@ export async function generateStaticParams() {
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }: ProductPageProps) {
-  const product = getProductById(params.product);
+  const resolvedParams = await params;
+  const product = getProductById(resolvedParams.product);
 
   if (!product) {
     return {

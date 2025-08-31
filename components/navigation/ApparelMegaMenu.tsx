@@ -2,37 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-
-const apparel = [
-  {
-    id: 't-shirt',
-    name: 'Classic T-Shirt',
-    path: '/mockup/apparel/t-shirt',
-    description: 'Premium cotton t-shirts',
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=48&h=48&fit=crop&auto=format',
-    color: 'bg-indigo-500',
-    popular: true
-  },
-  {
-    id: 'hoodie',
-    name: 'Pullover Hoodie',
-    path: '/mockup/apparel/hoodie',
-    description: 'Comfortable fleece hoodies',
-    image: '🧥',
-    color: 'bg-gray-600',
-    popular: true
-  },
-  {
-    id: 'sweatshirt',
-    name: 'Crewneck Sweatshirt',
-    path: '/mockup/apparel/sweatshirt',
-    description: 'Soft crewneck sweatshirts',
-    image: '👔',
-    color: 'bg-blue-600'
-  }
-];
-
-const featuredApparel = apparel.filter(item => item.popular);
+import { getProductsByCategory } from '@/lib/product-config';
 
 export default function ApparelMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,6 +30,10 @@ export default function ApparelMegaMenu() {
       }
     };
   }, []);
+
+  // Get apparel from centralized config
+  const apparel = getProductsByCategory('apparel');
+  const featuredApparel = apparel.filter(item => item.popular);
 
   return (
     <div
@@ -159,7 +133,7 @@ export default function ApparelMegaMenu() {
                 <span className="text-xs font-medium">Create custom apparel</span>
               </div>
               <Link
-                href="/mockup/apparel"
+                href="/products/apparel"
                 className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-xs font-semibold transition-colors"
               >
                 View All

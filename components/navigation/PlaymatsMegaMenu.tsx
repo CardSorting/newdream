@@ -2,20 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-
-const playmats = [
-  {
-    id: 'gaming-playmat',
-    name: 'Gaming Playmat',
-    path: '/mockup/playmats/gaming',
-    description: 'Custom gaming surface mats',
-    image: '🎮',
-    color: 'bg-purple-600',
-    popular: true
-  }
-];
-
-const featuredPlaymats = playmats.filter(item => item.popular);
+import { getProductsByCategory } from '@/lib/product-config';
 
 export default function PlaymatsMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,6 +30,10 @@ export default function PlaymatsMegaMenu() {
       }
     };
   }, []);
+
+  // Get playmats from centralized config
+  const playmats = getProductsByCategory('playmats');
+  const featuredPlaymats = playmats.filter(item => item.popular);
 
   return (
     <div
@@ -138,7 +129,7 @@ export default function PlaymatsMegaMenu() {
                 <span className="text-xs font-medium">Create custom playmats</span>
               </div>
               <Link
-                href="/mockup/playmats"
+                href="/products/playmats"
                 className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-xs font-semibold transition-colors"
               >
                 View All

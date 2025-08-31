@@ -145,20 +145,20 @@ export default function MockupsMegaMenu() {
                 </div>
               ))}
 
-              {/* View All */}
+              {/* View All Products */}
               <Link
-                href="/mockup"
+                href="/products"
                 className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors flex items-center space-x-2"
               >
                 <div className="w-5 h-5 bg-gradient-to-br from-gray-400 to-gray-600 rounded flex items-center justify-center">
-                  <span className="text-white text-xs">📋</span>
+                  <span className="text-white text-xs">🛍️</span>
                 </div>
                 <div className="flex-1">
-                  <div className="text-xs font-semibold text-gray-800">View All</div>
-                  <div className="text-xs text-gray-500">Complete catalog</div>
+                  <div className="text-xs font-semibold text-gray-800">Shop Products</div>
+                  <div className="text-xs text-gray-500">Browse catalog</div>
                 </div>
                 <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </Link>
             </div>
@@ -176,23 +176,27 @@ export default function MockupsMegaMenu() {
                       Most Popular
                     </div>
                     <div className="space-y-1">
-                      {popularItems.slice(0, 8).map((item) => (
-                        <Link
-                          key={`${item.id}-popular`}
-                          href={item.path}
-                          className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
-                        >
-                          <div className="w-4 h-4 bg-gradient-to-br from-orange-400 to-red-500 rounded flex items-center justify-center flex-shrink-0">
-                            <span className="text-white text-xs">{item.icon}</span>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                              {item.name}
-                            </h5>
-                          </div>
-                          <div className="text-xs text-orange-500 font-bold">🔥</div>
-                        </Link>
-                      ))}
+                      {popularItems.slice(0, 8).map((item) => {
+                        // Convert mockup path to product path
+                        const productPath = item.path.replace('/mockup/', '/products/');
+                        return (
+                          <Link
+                            key={`${item.id}-popular`}
+                            href={productPath}
+                            className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
+                          >
+                            <div className="w-4 h-4 bg-gradient-to-br from-orange-400 to-red-500 rounded flex items-center justify-center flex-shrink-0">
+                              <span className="text-white text-xs">{item.icon}</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
+                                {item.name}
+                              </h5>
+                            </div>
+                            <div className="text-xs text-orange-500 font-bold">🔥</div>
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -205,27 +209,31 @@ export default function MockupsMegaMenu() {
                       </div>
                       <div className="text-xs text-gray-500 mb-2">{category.description}</div>
                       <div className="space-y-1">
-                        {category.subcategories.map((subcategory) => (
-                          <Link
-                            key={subcategory.id}
-                            href={subcategory.path}
-                            className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
-                          >
-                            <div className="w-4 h-4 bg-gradient-to-br from-purple-500 to-pink-600 rounded flex items-center justify-center flex-shrink-0">
-                              <span className="text-white text-xs">{subcategory.icon}</span>
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between">
-                                <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                                  {subcategory.name}
-                                </h5>
-                                {subcategory.popular && (
-                                  <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
-                                )}
+                        {category.subcategories.map((subcategory) => {
+                          // Convert mockup path to product path
+                          const productPath = subcategory.path.replace('/mockup/', '/products/');
+                          return (
+                            <Link
+                              key={subcategory.id}
+                              href={productPath}
+                              className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
+                            >
+                              <div className="w-4 h-4 bg-gradient-to-br from-purple-500 to-pink-600 rounded flex items-center justify-center flex-shrink-0">
+                                <span className="text-white text-xs">{subcategory.icon}</span>
                               </div>
-                            </div>
-                          </Link>
-                        ))}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between">
+                                  <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
+                                    {subcategory.name}
+                                  </h5>
+                                  {subcategory.popular && (
+                                    <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
+                                  )}
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   )
