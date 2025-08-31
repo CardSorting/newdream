@@ -13,36 +13,36 @@ export default function Hero() {
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-300/30 rounded-full px-6 py-2 mb-8 backdrop-blur-sm">
             <div className="w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full animate-pulse"></div>
-            <span className="text-purple-200 text-sm font-medium">AI-Powered Print on Demand</span>
+            <span className="text-purple-200 text-sm font-medium">AI-Powered Mood Board Creator</span>
           </div>
 
           {/* Main heading */}
           <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
             <span className="bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
-              Turn AI Art Into
+              Build Inspiring
             </span>
             <br />
             <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
-              Real Products
+              Mood Boards
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
-            Create stunning AI artwork and instantly transform it into physical products. 
-            <span className="text-purple-300"> T-shirts, mugs, posters, phone cases</span> and more — 
-            with zero inventory, zero risk, and maximum creativity.
+            Curate stunning mood boards with AI-generated designs to inspire your product mockups.
+            <span className="text-purple-300"> Colors, textures, patterns, and concepts</span> — 
+            fuel your creativity with endless visual inspiration.
           </p>
 
           {/* Product showcase icons */}
           <div className="flex justify-center items-center space-x-6 mb-12 text-4xl">
             {[
-              { image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=64&h=64&fit=crop&auto=format", alt: "T-shirt" },
-              { image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=64&h=64&fit=crop&auto=format", alt: "Mug" },
-              { image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=64&h=64&fit=crop&auto=format", alt: "Phone case" },
-              { image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=64&h=64&fit=crop&auto=format", alt: "Poster frame" },
-              { image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=64&h=64&fit=crop&auto=format", alt: "Bag" },
-              { image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=64&h=64&fit=crop&auto=format", alt: "Notebook" }
+              { image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=64&h=64&fit=crop&auto=format", alt: "Color palette" },
+              { image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=64&h=64&fit=crop&auto=format", alt: "Textures" },
+              { image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=64&h=64&fit=crop&auto=format", alt: "Patterns" },
+              { image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=64&h=64&fit=crop&auto=format", alt: "Design concepts" },
+              { image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=64&h=64&fit=crop&auto=format", alt: "Product sketches" },
+              { image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=64&h=64&fit=crop&auto=format", alt: "Inspiration elements" }
             ].map((product, index) => (
               <div 
                 key={index}
@@ -64,7 +64,7 @@ export default function Hero() {
               href="/auth/signin"
               className="group relative bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 text-white hover:from-purple-700 hover:via-pink-700 hover:to-red-700 px-10 py-4 rounded-2xl text-lg font-bold transition-all duration-300 shadow-2xl hover:shadow-purple-500/25 hover:scale-105 border border-white/20"
             >
-              <span className="relative z-10">Start Creating & Selling</span>
+              <span className="relative z-10">Start Creating Your Mood Board</span>
               <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
             </Link>
             
@@ -91,13 +91,13 @@ export default function Hero() {
                   </div>
                 ))}
               </div>
-              <span className="text-sm">1,000+ creators earning</span>
+              <span className="text-sm">1,000+ designers inspired</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="flex text-yellow-400">
                 {'★'.repeat(5)}
               </div>
-              <span className="text-sm">4.9/5 creator satisfaction</span>
+              <span className="text-sm">4.9/5 designer satisfaction</span>
             </div>
           </div>
         </div>

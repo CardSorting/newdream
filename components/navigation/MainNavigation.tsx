@@ -57,9 +57,9 @@ export default function MainNavigation() {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
-                  Image Generator
+                  DreamBeesArt
                 </h1>
-                <p className="text-xs text-gray-400 -mt-1">Powered by AI</p>
+                <p className="text-xs text-gray-400 -mt-1">AI Mood Boards</p>
               </div>
             </Link>
           </div>
