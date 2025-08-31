@@ -2,12 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Decimal } from '@prisma/client/runtime/library';
-
 interface ProductVariant {
   id: string;
   name: string;
-  price: Decimal;
+  price: number;
   inStock: boolean;
   image?: string | null;
 }
@@ -59,14 +57,14 @@ export default function ProductInteractive({
                 disabled={!variant.inStock}
               >
                 {variant.name}
-                <span className="block text-xs text-gray-500 mt-1">${variant.price.toNumber().toFixed(2)}</span>
+                <span className="block text-xs text-gray-500 mt-1">${variant.price.toFixed(2)}</span>
               </button>
             ))}
           </div>
           {selectedVariantData && (
             <div className="mt-3 p-3 bg-purple-50 rounded-lg">
               <p className="text-sm text-purple-700">
-                Selected: {selectedVariantData.name} - ${selectedVariantData.price.toNumber().toFixed(2)}
+                Selected: {selectedVariantData.name} - ${selectedVariantData.price.toFixed(2)}
               </p>
             </div>
           )}

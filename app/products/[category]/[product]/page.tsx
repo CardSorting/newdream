@@ -106,7 +106,10 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
 
             {/* Interactive Components */}
             <ProductInteractive
-              variants={product.variants}
+              variants={product.variants?.map(variant => ({
+                ...variant,
+                price: variant.price.toNumber()
+              }))}
               inStock={product.inStock}
               mockupPath={product.mockupPath}
               description={product.description}
