@@ -156,7 +156,7 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
                     href={product.mockupPath}
                     className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-center block text-sm"
                   >
-                    Create Mockup
+                    Create Custom Design
                   </Link>
                 </div>
               </div>

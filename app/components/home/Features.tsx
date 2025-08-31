@@ -15,7 +15,7 @@ export default function Features() {
     {
       image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=120&h=120&fit=crop&auto=format",
       title: "Image Gallery & Management",
-      description: "Organize all your AI-generated images in one place. Download, edit, or create mockups from your collection.",
+      description: "Organize all your AI-generated images in one place. Download, edit, or create custom designs from your collection.",
       highlight: "Never lose your creations"
     },
     {

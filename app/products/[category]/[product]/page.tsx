@@ -138,7 +138,7 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
                 href={product.mockupPath}
                 className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-center block"
               >
-                Create Mockup for This Product
+                Create Custom Design Here
               </Link>
               <button
                 className={`w-full py-4 px-6 rounded-lg font-semibold transition-all duration-300 ${

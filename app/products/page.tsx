@@ -14,7 +14,7 @@ export default function ProductsPage() {
         <div className="mb-12">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Browse Product Types</h2>
-            <p className="text-lg text-gray-600">Discover the wide variety of products you can create mockups for</p>
+            <p className="text-lg text-gray-600">Discover the wide variety of products you can create custom design here</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {categories.map((category) => (
@@ -64,7 +64,7 @@ export default function ProductsPage() {
                       href={product.mockupPath}
                       className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-center block"
                     >
-                      Create Mockup
+                      Create Custom Design
                     </Link>
                   </div>
                 </div>
@@ -117,7 +117,7 @@ export default function ProductsPage() {
                       href={product.mockupPath}
                       className="w-full bg-gray-100 text-gray-700 py-2 px-3 rounded-lg font-medium hover:bg-purple-100 hover:text-purple-700 transition-all duration-300 text-center block text-sm"
                     >
-                      Create Mockup
+                      Create Custom Design
                     </Link>
                   </div>
                 </div>
