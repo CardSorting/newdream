@@ -156,25 +156,21 @@ const categories = [
     name: 'Accessories', 
     products: products.filter(p => p.category === 'Accessories'),
     icon: '🎨',
-    description: 'Daily essentials with your designs'
   },
   { 
     name: 'Apparel', 
     products: products.filter(p => p.category === 'Apparel'),
     icon: '👕',
-    description: 'Wearable art and fashion'
   },
   { 
     name: 'Print', 
     products: products.filter(p => p.category === 'Print'),
     icon: '🖨️',
-    description: 'High-quality printed materials'
   },
   { 
     name: 'Playmats', 
     products: products.filter(p => p.category === 'Playmats'),
     icon: '🎮',
-    description: 'Gaming and surface mats'
   }
 ];
 
@@ -213,7 +209,20 @@ export default function ProductsMegaMenu() {
   const handleCategoryMouseLeave = () => {
     categoryTimeoutRef.current = setTimeout(() => {
       setHoveredCategory(null);
-    }, 100);
+    }, 200);
+  };
+
+  const handleRightPanelMouseEnter = () => {
+    if (categoryTimeoutRef.current) {
+      clearTimeout(categoryTimeoutRef.current);
+      categoryTimeoutRef.current = null;
+    }
+  };
+
+  const handleRightPanelMouseLeave = () => {
+    categoryTimeoutRef.current = setTimeout(() => {
+      setHoveredCategory(null);
+    }, 200);
   };
 
   useEffect(() => {
@@ -267,7 +276,6 @@ export default function ProductsMegaMenu() {
               <div 
                 className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors border-b border-gray-50"
                 onMouseEnter={() => handleCategoryMouseEnter('popular')}
-                onMouseLeave={handleCategoryMouseLeave}
               >
                 <div className="flex items-center space-x-2">
                   <div className="w-5 h-5 bg-gradient-to-br from-yellow-400 to-orange-500 rounded flex items-center justify-center">
@@ -289,7 +297,6 @@ export default function ProductsMegaMenu() {
                   key={category.name}
                   className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors border-b border-gray-50"
                   onMouseEnter={() => handleCategoryMouseEnter(category.name)}
-                  onMouseLeave={handleCategoryMouseLeave}
                 >
                   <div className="flex items-center space-x-2">
                     <div className={`w-5 h-5 bg-gradient-to-br ${
@@ -330,78 +337,84 @@ export default function ProductsMegaMenu() {
             </div>
 
             {/* Right Side - Product Details */}
-            <div className="w-40 bg-gray-50/50">
-              {hoveredCategory === 'popular' && (
-                <div className="p-3">
-                  <div className="text-xs font-semibold text-gray-700 mb-2 pb-1 border-b border-gray-200">
-                    Most Popular
-                  </div>
-                  <div className="space-y-1">
-                    {featuredProducts.slice(0, 6).map((product) => (
-                      <Link
-                        key={product.id}
-                        href={product.path}
-                        className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200"
-                      >
-                        <div className={`w-4 h-4 bg-gradient-to-br ${product.color} rounded flex items-center justify-center flex-shrink-0`}>
-                          <span className="text-white text-xs">{product.icon}</span>
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                            {product.name}
-                          </h5>
-                          <p className="text-xs text-gray-500">{product.price}</p>
-                        </div>
-                        <div className="text-xs text-orange-500 font-bold">🔥</div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {categories.map((category) => (
-                hoveredCategory === category.name && (
-                  <div key={category.name} className="p-3">
+            <div 
+              className="w-40 bg-gray-50/50 min-h-[300px] relative"
+              onMouseEnter={handleRightPanelMouseEnter}
+              onMouseLeave={handleRightPanelMouseLeave}
+            >
+              <div className="absolute inset-0 p-3 overflow-y-auto">
+                {hoveredCategory === 'popular' && (
+                  <div className="h-full">
                     <div className="text-xs font-semibold text-gray-700 mb-2 pb-1 border-b border-gray-200">
-                      {category.name}
+                      Most Popular
                     </div>
-                    <div className="text-xs text-gray-500 mb-2">{category.description}</div>
                     <div className="space-y-1">
-                      {category.products.map((product) => (
+                      {featuredProducts.slice(0, 6).map((product) => (
                         <Link
                           key={product.id}
                           href={product.path}
-                          className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200"
+                          className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
                         >
                           <div className={`w-4 h-4 bg-gradient-to-br ${product.color} rounded flex items-center justify-center flex-shrink-0`}>
                             <span className="text-white text-xs">{product.icon}</span>
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between">
-                              <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                                {product.name}
-                              </h5>
-                              {product.popular && (
-                                <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
-                              )}
-                            </div>
+                            <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
+                              {product.name}
+                            </h5>
                             <p className="text-xs text-gray-500">{product.price}</p>
                           </div>
+                          <div className="text-xs text-orange-500 font-bold">🔥</div>
                         </Link>
                       ))}
                     </div>
                   </div>
-                )
-              ))}
+                )}
 
-              {!hoveredCategory && (
-                <div className="p-3 h-full flex items-center justify-center">
-                  <div className="text-center text-gray-400">
-                    <div className="text-2xl mb-1">👈</div>
-                    <div className="text-xs">Hover categories to explore</div>
+                {categories.map((category) => (
+                  hoveredCategory === category.name && (
+                    <div key={category.name} className="h-full">
+                      <div className="text-xs font-semibold text-gray-700 mb-2 pb-1 border-b border-gray-200">
+                        {category.name}
+                      </div>
+                      <div className="text-xs text-gray-500 mb-2"></div>
+                      <div className="space-y-1">
+                        {category.products.map((product) => (
+                          <Link
+                            key={product.id}
+                            href={product.path}
+                            className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
+                          >
+                            <div className={`w-4 h-4 bg-gradient-to-br ${product.color} rounded flex items-center justify-center flex-shrink-0`}>
+                              <span className="text-white text-xs">{product.icon}</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between">
+                                <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
+                                  {product.name}
+                                </h5>
+                                {product.popular && (
+                                  <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
+                                )}
+                              </div>
+                              <p className="text-xs text-gray-500">{product.price}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                ))}
+
+                {!hoveredCategory && (
+                  <div className="h-full flex items-center justify-center">
+                    <div className="text-center text-gray-400">
+                      <div className="text-2xl mb-1">👈</div>
+                      <div className="text-xs">Hover categories to explore</div>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
