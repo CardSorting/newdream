@@ -1,37 +1,37 @@
 export default function Features() {
   const features = [
     {
-      emoji: "✨",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=120&h=120&fit=crop&auto=format",
       title: "AI Image Generation",
       description: "Create unique artwork using text prompts powered by AI. Generate multiple variations instantly.",
       highlight: "Powered by Leading AI Technologies"
     },
     {
-      emoji: "📱",
+      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=120&h=120&fit=crop&auto=format",
       title: "Product Mockup Generator", 
       description: "Visualize your designs on 15+ different products including t-shirts, mugs, phone cases, posters and more.",
       highlight: "See your art come to life"
     },
     {
-      emoji: "🖼️",
+      image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=120&h=120&fit=crop&auto=format",
       title: "Image Gallery & Management",
       description: "Organize all your AI-generated images in one place. Download, edit, or create mockups from your collection.",
       highlight: "Never lose your creations"
     },
     {
-      emoji: "🎨",
+      image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=120&h=120&fit=crop&auto=format",
       title: "Multiple Art Styles",
       description: "Generate artwork in various styles - from realistic photos to abstract art, illustrations, and digital designs.",
       highlight: "Express your unique vision"
     },
     {
-      emoji: "💾",
+      image: "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=120&h=120&fit=crop&auto=format",
       title: "High-Resolution Downloads",
       description: "Download your generated images in high quality formats, perfect for printing or digital use.",
       highlight: "Print-ready quality"
     },
     {
-      emoji: "🎯",
+      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=120&h=120&fit=crop&auto=format",
       title: "Custom Prompt Control",
       description: "Fine-tune your results with detailed prompts. Specify colors, styles, moods, and artistic techniques for precise outcomes.",
       highlight: "Your vision, your way"
@@ -96,21 +96,19 @@ export default function Features() {
                   
                   {/* Content */}
                   <div className="relative z-10">
-                    {/* Icon with enhanced sizing for different levels */}
-                    <div className={`bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg ${
+                    {/* Image with enhanced sizing for different levels */}
+                    <div className={`bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg overflow-hidden ${
                       isHighlighted 
                         ? 'w-20 h-20 mb-8' 
                         : isPrimary 
                           ? 'w-18 h-18 mb-7' 
                           : 'w-16 h-16 mb-6'
                     }`}>
-                      <span className={`filter drop-shadow-sm ${
-                        isHighlighted 
-                          ? 'text-4xl' 
-                          : isPrimary 
-                            ? 'text-3xl' 
-                            : 'text-3xl'
-                      }`}>{feature.emoji}</span>
+                      <img 
+                        src={feature.image} 
+                        alt={feature.title}
+                        className="w-full h-full object-cover rounded-xl"
+                      />
                     </div>
 
                     {/* Title with hierarchical sizing */}
@@ -197,7 +195,7 @@ export default function Features() {
                   step: "1", 
                   title: "Create AI Art", 
                   desc: "Type your ideas and watch AI transform them into stunning, professional artwork in seconds",
-                  icon: "🎨",
+                  image: "https://images.unsplash.com/photo-1686191128892-7ca42b6ed4e9?w=120&h=120&fit=crop&auto=format",
                   gradient: "from-purple-500 to-violet-600",
                   bgGradient: "from-purple-50 to-violet-50",
                   time: "~30 seconds"
@@ -206,7 +204,7 @@ export default function Features() {
                   step: "2", 
                   title: "Choose Products", 
                   desc: "Pick from 15+ product types and instantly preview your design on t-shirts, mugs, phone cases & more",
-                  icon: "📦",
+                  image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=120&h=120&fit=crop&auto=format",
                   gradient: "from-pink-500 to-rose-600",
                   bgGradient: "from-pink-50 to-rose-50",
                   time: "~2 minutes"
@@ -215,7 +213,7 @@ export default function Features() {
                   step: "3", 
                   title: "Download & Use", 
                   desc: "Download your mockups in high resolution. Use them for portfolios, presentations, or print-on-demand platforms",
-                  icon: "💾",
+                  image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=120&h=120&fit=crop&auto=format",
                   gradient: "from-emerald-500 to-teal-600",
                   bgGradient: "from-emerald-50 to-teal-50",
                   time: "~1 minute"
@@ -246,12 +244,16 @@ export default function Features() {
                       
                       {/* Content */}
                       <div className="relative z-10">
-                        {/* Step number with icon - enhanced sizing */}
+                        {/* Step number with image - enhanced sizing */}
                         <div className={`relative mx-auto ${isHighlighted ? 'mb-8' : 'mb-6'}`}>
-                          <div className={`bg-gradient-to-br ${item.gradient} text-white rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300 mx-auto ${
+                          <div className={`bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300 mx-auto overflow-hidden ${
                             isHighlighted ? 'w-24 h-24' : 'w-20 h-20'
                           }`}>
-                            <span className={isHighlighted ? 'text-4xl' : 'text-3xl'}>{item.icon}</span>
+                            <img 
+                              src={item.image} 
+                              alt={item.title}
+                              className="w-full h-full object-cover"
+                            />
                           </div>
                           <div className={`absolute -top-2 -right-2 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center font-bold text-slate-700 shadow-lg ${
                             isHighlighted ? 'w-10 h-10 text-base' : 'w-8 h-8 text-sm'

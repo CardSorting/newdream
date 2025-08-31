@@ -85,7 +85,7 @@ export default function CTA() {
               {'★'.repeat(5)}
             </div>
             <p className="text-purple-100 italic text-lg leading-relaxed mb-4">
-              "I went from zero design experience to creating artwork I'm genuinely proud of. The AI brings my wildest ideas to life in ways I never thought possible!"
+              &ldquo;I went from zero design experience to creating artwork I&apos;m genuinely proud of. The AI brings my wildest ideas to life in ways I never thought possible!&rdquo;
             </p>
             <div className="flex items-center justify-center space-x-3">
               <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
