@@ -1,6 +1,7 @@
 import { getProductBySlug, getCategoryBySlug, getProductsByCategorySlug } from "@/lib/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import ProductInteractive from "@/components/ProductInteractive";
 
 interface ProductPageProps {
   params: Promise<{
@@ -103,48 +104,17 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
               )}
             </div>
 
-            {/* Variants */}
-            {product.variants && product.variants.length > 0 && (
-              <div>
-                <h3 className="text-sm font-medium text-gray-900 mb-3">Options</h3>
-                <div className="grid grid-cols-2 gap-2">
-                  {product.variants.map((variant) => (
-                    <button
-                      key={variant.id}
-                      className={`p-3 border rounded-lg text-sm font-medium transition-colors ${
-                        variant.inStock
-                          ? 'border-gray-200 hover:border-purple-300 hover:bg-purple-50'
-                          : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
-                      }`}
-                      disabled={!variant.inStock}
-                    >
-                      {variant.name}
-                      <span className="block text-xs text-gray-500 mt-1">${variant.price.toFixed(2)}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Add to Cart / Create Mockup */}
-            <div className="space-y-3">
-              <Link
-                href={product.mockupPath}
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-center block"
-              >
-                Create Custom Design Here
-              </Link>
-              <button
-                className={`w-full py-4 px-6 rounded-lg font-semibold transition-all duration-300 ${
-                  product.inStock
-                    ? 'bg-gray-100 text-gray-900 hover:bg-gray-200'
-                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                }`}
-                disabled={!product.inStock}
-              >
-                Add to Cart
-              </button>
-            </div>
+            {/* Interactive Components */}
+            <ProductInteractive
+              variants={product.variants}
+              inStock={product.inStock}
+              mockupPath={product.mockupPath}
+              description={product.description}
+              specifications={product.specifications}
+              reviewCount={product.reviewCount}
+              productColor={product.color}
+              productIcon={product.icon}
+            />
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2">
@@ -160,39 +130,6 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        {/* Product Details Tabs */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-16">
-          <div className="border-b border-gray-200">
-            <nav className="flex">
-              <button className="px-6 py-4 text-sm font-medium text-purple-600 border-b-2 border-purple-600 bg-purple-50">
-                Description
-              </button>
-              <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 border-b-2 border-transparent">
-                Specifications
-              </button>
-              <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 border-b-2 border-transparent">
-                Reviews ({product.reviewCount})
-              </button>
-            </nav>
-          </div>
-
-          <div className="p-6">
-            <div className="prose max-w-none">
-              <p className="text-gray-700 leading-relaxed mb-6">{product.description}</p>
-
-              {product.specifications && product.specifications.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {product.specifications.map((spec, index) => (
-                    <div key={index} className="flex justify-between py-2 border-b border-gray-100">
-                      <span className="font-medium text-gray-900">{spec.label}:</span>
-                      <span className="text-gray-600">{spec.value}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
