@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { AuthButton } from '../AuthButton';
+import ProductsMegaMenu from './ProductsMegaMenu';
 
 const navigationItems = [
   { 
@@ -49,19 +50,28 @@ export default function MainNavigation() {
     <header className="bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 backdrop-blur-md border-b border-white/10 sticky top-0 z-50 shadow-2xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href={isAuthenticated ? '/dashboard' : '/'} className="group flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-purple-400 via-pink-400 to-red-400 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
-                <span className="text-white font-bold text-sm">AI</span>
+          {/* Logo and Browse Products */}
+          <div className="flex items-center space-x-8">
+            <div className="flex-shrink-0">
+              <Link href={isAuthenticated ? '/dashboard' : '/'} className="group flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gradient-to-br from-purple-400 via-pink-400 to-red-400 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
+                  <span className="text-white font-bold text-sm">AI</span>
+                </div>
+                <div className="hidden sm:block">
+                  <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+                    DreamBeesArt
+                  </h1>
+                  <p className="text-xs text-gray-400 -mt-1">AI Mood Boards</p>
+                </div>
+              </Link>
+            </div>
+
+            {/* Products MegaMenu - Next to logo for non-authenticated users */}
+            {!isAuthenticated && (
+              <div className="hidden md:block">
+                <ProductsMegaMenu />
               </div>
-              <div className="hidden sm:block">
-                <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
-                  DreamBeesArt
-                </h1>
-                <p className="text-xs text-gray-400 -mt-1">AI Mood Boards</p>
-              </div>
-            </Link>
+            )}
           </div>
 
           {/* Desktop Navigation */}
@@ -117,8 +127,7 @@ export default function MainNavigation() {
             {isAuthenticated && <AuthButton />}
 
             {/* Mobile menu button */}
-            {isAuthenticated && (
-              <button
+            <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
               >
@@ -135,15 +144,32 @@ export default function MainNavigation() {
                   )}
                 </svg>
               </button>
-            )}
           </div>
         </div>
 
         {/* Mobile Navigation Menu */}
-        {isAuthenticated && isMenuOpen && (
+        {isMenuOpen && (
           <div className="md:hidden border-t border-white/10 pt-4 pb-4 backdrop-blur-sm">
             <div className="space-y-2">
-              {navigationItems.map((item) => {
+              {/* Products link for mobile (non-authenticated users) */}
+              {!isAuthenticated && (
+                <Link
+                  href="/products"
+                  className="block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 text-gray-300 hover:text-white hover:bg-white/10"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <div className="flex items-center space-x-3">
+                    <span className="text-xl">📱</span>
+                    <div>
+                      <div className="font-semibold">Browse Products</div>
+                      <div className="text-xs opacity-70">View all mockup options</div>
+                    </div>
+                  </div>
+                </Link>
+              )}
+              
+              {/* Authenticated user navigation */}
+              {isAuthenticated && navigationItems.map((item) => {
                 const isActive = pathname === item.href || 
                   (item.href === '/mockup' && pathname.startsWith('/mockup'));
                 
