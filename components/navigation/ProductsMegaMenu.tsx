@@ -11,7 +11,6 @@ const products = [
     category: 'Accessories',
     path: '/products',
     description: 'Custom phone cases for iPhone and Android',
-    price: '$15.99',
     image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=48&h=48&fit=crop&auto=format',
     color: 'from-blue-500 to-blue-600',
     popular: true,
@@ -23,7 +22,6 @@ const products = [
     category: 'Accessories',
     path: '/products',
     description: 'Ceramic mugs with your custom design',
-    price: '$12.99',
     image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=48&h=48&fit=crop&auto=format',
     color: 'from-orange-500 to-orange-600',
     popular: true,
@@ -35,7 +33,6 @@ const products = [
     category: 'Accessories',
     path: '/products',
     description: 'High-quality magnetic designs',
-    price: '$4.99',
     image: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=48&h=48&fit=crop&auto=format',
     color: 'from-red-500 to-red-600',
     icon: '🧲'
@@ -46,7 +43,6 @@ const products = [
     category: 'Accessories',
     path: '/products',
     description: 'Eco-friendly shopping companion',
-    price: '$18.99',
     image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=48&h=48&fit=crop&auto=format',
     color: 'from-green-500 to-green-600',
     icon: '👜'
@@ -57,7 +53,6 @@ const products = [
     category: 'Accessories',
     path: '/products',
     description: 'Personalized notebooks for creativity',
-    price: '$9.99',
     image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=48&h=48&fit=crop&auto=format',
     color: 'from-purple-500 to-purple-600',
     icon: '📓'
@@ -70,7 +65,6 @@ const products = [
     category: 'Apparel',
     path: '/products',
     description: 'Premium cotton t-shirts',
-    price: '$24.99',
     image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=48&h=48&fit=crop&auto=format',
     color: 'from-indigo-500 to-indigo-600',
     popular: true,
@@ -82,7 +76,6 @@ const products = [
     category: 'Apparel',
     path: '/products',
     description: 'Comfortable fleece hoodies',
-    price: '$39.99',
     image: '🧥',
     color: 'from-gray-600 to-gray-700',
     popular: true,
@@ -94,7 +87,6 @@ const products = [
     category: 'Apparel',
     path: '/products',
     description: 'Soft crewneck sweatshirts',
-    price: '$34.99',
     image: '👔',
     color: 'from-blue-600 to-blue-700',
     icon: '👔'
@@ -107,7 +99,6 @@ const products = [
     category: 'Print',
     path: '/products',
     description: 'High-quality wall art prints',
-    price: '$19.99',
     image: '🖼️',
     color: 'from-yellow-500 to-yellow-600',
     popular: true,
@@ -119,7 +110,6 @@ const products = [
     category: 'Print',
     path: '/products',
     description: 'Durable vinyl stickers',
-    price: '$5.99',
     image: '🏷️',
     color: 'from-green-600 to-green-700',
     icon: '🏷️'
@@ -130,7 +120,6 @@ const products = [
     category: 'Print',
     path: '/products',
     description: 'Professional business cards',
-    price: '$29.99',
     image: '💼',
     color: 'from-slate-600 to-slate-700',
     icon: '💼'
@@ -143,7 +132,6 @@ const products = [
     category: 'Playmats',
     path: '/products',
     description: 'Custom gaming surface mats',
-    price: '$44.99',
     image: '🎮',
     color: 'from-purple-600 to-purple-700',
     popular: true,
@@ -362,7 +350,7 @@ export default function ProductsMegaMenu() {
                             <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
                               {product.name}
                             </h5>
-                            <p className="text-xs text-gray-500">{product.price}</p>
+                            <p className="text-xs text-gray-500"></p>
                           </div>
                           <div className="text-xs text-orange-500 font-bold">🔥</div>
                         </Link>
@@ -397,7 +385,7 @@ export default function ProductsMegaMenu() {
                                   <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
                                 )}
                               </div>
-                              <p className="text-xs text-gray-500">{product.price}</p>
+                              <p className="text-xs text-gray-500"></p>
                             </div>
                           </Link>
                         ))}
