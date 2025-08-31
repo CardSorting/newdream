@@ -3,8 +3,8 @@ export default function Features() {
     {
       emoji: "✨",
       title: "AI Image Generation",
-      description: "Create unique artwork using text prompts powered by Google's Imagen AI. Generate multiple variations instantly.",
-      highlight: "Powered by Google GenAI"
+      description: "Create unique artwork using text prompts powered by AI. Generate multiple variations instantly.",
+      highlight: "Powered by Leading AI Technologies"
     },
     {
       emoji: "📱",
@@ -191,7 +191,7 @@ export default function Features() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8">
               {[
                 { 
                   step: "1", 
@@ -220,57 +220,101 @@ export default function Features() {
                   bgGradient: "from-emerald-50 to-teal-50",
                   time: "~1 minute"
                 }
-              ].map((item, index) => (
-                <div key={index} className="group relative">
-                  <div className="relative bg-white/70 backdrop-blur-sm rounded-3xl p-8 border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                    {/* Background gradient */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${item.bgGradient} opacity-0 group-hover:opacity-60 transition-opacity duration-300 rounded-3xl`}></div>
-                    
-                    {/* Content */}
-                    <div className="relative z-10 text-center">
-                      {/* Step number with icon */}
-                      <div className="relative mb-6">
-                        <div className={`w-20 h-20 bg-gradient-to-br ${item.gradient} text-white rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300 mx-auto`}>
-                          <span className="text-3xl">{item.icon}</span>
+              ].map((item, index) => {
+                const isHighlighted = index === 1; // Middle step (Choose Products) is highlighted
+                const isPrimary = index === 0 || index === 2; // First and last steps
+                
+                return (
+                  <div key={index} className={`group relative transition-all duration-500 ${
+                    isHighlighted 
+                      ? 'md:scale-110 md:z-20' 
+                      : 'md:z-10'
+                  }`}>
+                    <div className={`relative rounded-3xl border transition-all duration-500 text-center ${
+                      isHighlighted
+                        ? 'bg-white/90 backdrop-blur-md border-white/70 shadow-2xl hover:shadow-3xl p-10 hover:scale-105 hover:-translate-y-3'
+                        : 'bg-white/80 backdrop-blur-sm border-white/60 shadow-xl hover:shadow-2xl p-8 hover:scale-105 hover:-translate-y-2'
+                    }`}>
+                      
+                      {/* Enhanced background gradient for highlighted step */}
+                      {isHighlighted && (
+                        <div className={`absolute inset-0 bg-gradient-to-br ${item.bgGradient} opacity-40 group-hover:opacity-60 transition-opacity duration-300 rounded-3xl`}></div>
+                      )}
+                      
+                      {/* Background gradient */}
+                      <div className={`absolute inset-0 bg-gradient-to-br ${item.bgGradient} opacity-0 group-hover:opacity-60 transition-opacity duration-300 rounded-3xl`}></div>
+                      
+                      {/* Content */}
+                      <div className="relative z-10">
+                        {/* Step number with icon - enhanced sizing */}
+                        <div className={`relative mx-auto ${isHighlighted ? 'mb-8' : 'mb-6'}`}>
+                          <div className={`bg-gradient-to-br ${item.gradient} text-white rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300 mx-auto ${
+                            isHighlighted ? 'w-24 h-24' : 'w-20 h-20'
+                          }`}>
+                            <span className={isHighlighted ? 'text-4xl' : 'text-3xl'}>{item.icon}</span>
+                          </div>
+                          <div className={`absolute -top-2 -right-2 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center font-bold text-slate-700 shadow-lg ${
+                            isHighlighted ? 'w-10 h-10 text-base' : 'w-8 h-8 text-sm'
+                          }`}>
+                            {item.step}
+                          </div>
                         </div>
-                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center text-sm font-bold text-slate-700 shadow-lg">
-                          {item.step}
+
+                        {/* Time badge - enhanced for highlighted */}
+                        <div className={`inline-flex items-center space-x-1 text-slate-600 rounded-full font-semibold ${
+                          isHighlighted 
+                            ? 'bg-slate-100/80 px-4 py-2 text-sm mb-6' 
+                            : 'bg-slate-100 px-3 py-1 text-xs mb-4'
+                        }`}>
+                          <div className={`bg-slate-400 rounded-full ${isHighlighted ? 'w-2 h-2' : 'w-1.5 h-1.5'}`}></div>
+                          <span>{item.time}</span>
                         </div>
+
+                        {/* Title - hierarchical sizing */}
+                        <h4 className={`font-bold text-slate-800 group-hover:text-slate-900 transition-colors duration-300 ${
+                          isHighlighted 
+                            ? 'text-2xl mb-6' 
+                            : 'text-xl mb-4'
+                        }`}>
+                          {item.title}
+                        </h4>
+
+                        {/* Description - enhanced sizing */}
+                        <p className={`text-slate-600 leading-relaxed group-hover:text-slate-700 transition-colors duration-300 ${
+                          isHighlighted ? 'text-lg' : 'text-base'
+                        }`}>
+                          {item.desc}
+                        </p>
                       </div>
 
-                      {/* Time badge */}
-                      <div className="inline-flex items-center space-x-1 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-semibold mb-4">
-                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full"></div>
-                        <span>{item.time}</span>
-                      </div>
+                      {/* Arrow for next step - enhanced */}
+                      {index < 2 && (
+                        <div className={`hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 transition-all duration-300 ${
+                          isHighlighted ? 'scale-110' : ''
+                        }`}>
+                          <div className={`bg-white border-2 border-slate-200 rounded-full flex items-center justify-center shadow-lg ${
+                            isHighlighted ? 'w-10 h-10' : 'w-8 h-8'
+                          }`}>
+                            <svg className={`text-slate-400 ${isHighlighted ? 'w-5 h-5' : 'w-4 h-4'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      )}
 
-                      {/* Title */}
-                      <h4 className="text-xl font-bold text-slate-800 mb-4 group-hover:text-slate-900 transition-colors duration-300">
-                        {item.title}
-                      </h4>
-
-                      {/* Description */}
-                      <p className="text-slate-600 leading-relaxed text-center group-hover:text-slate-700 transition-colors duration-300">
-                        {item.desc}
-                      </p>
+                      {/* Enhanced decorative elements */}
+                      <div className={`absolute top-4 right-4 bg-gradient-to-br from-white/20 to-transparent rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+                        isHighlighted ? 'w-16 h-16' : 'w-12 h-12'
+                      }`}></div>
+                      
+                      {/* Special accent for highlighted step */}
+                      {isHighlighted && (
+                        <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-300 via-purple-300 to-pink-300 rounded-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 -z-10"></div>
+                      )}
                     </div>
-
-                    {/* Arrow for next step */}
-                    {index < 2 && (
-                      <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                        <div className="w-8 h-8 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center shadow-lg">
-                          <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Decorative elements */}
-                    <div className="absolute top-4 right-4 w-12 h-12 bg-gradient-to-br from-white/20 to-transparent rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
