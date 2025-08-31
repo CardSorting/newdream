@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { getAllProducts, getCategories, getPopularProducts, getSaleProducts } from "@/lib/product-config";
+import { getAllProducts, getAllCategories } from "@/lib/products";
 
-export default function ProductsPage() {
-  const products = getAllProducts();
-  const categories = getCategories();
-  const popularProducts = getPopularProducts();
-  const saleProducts = getSaleProducts();
+export default async function ProductsPage() {
+  const products = await getAllProducts();
+  const categories = await getAllCategories();
+  const popularProducts = products.filter(p => p.popular);
+  const saleProducts = products.filter(p => p.salePrice);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -18,12 +18,13 @@ export default function ProductsPage() {
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {categories.map((category) => (
-              <div
+              <Link
                 key={category.id}
+                href={category.path}
                 className="px-6 py-3 rounded-full bg-white border border-gray-200 text-sm font-medium text-gray-700 shadow-sm hover:shadow-md transition-all hover:border-purple-200 hover:bg-purple-50"
               >
-                {category.name} ({category.subcategories.length})
-              </div>
+                {category.name}
+              </Link>
             ))}
           </div>
         </div>
@@ -40,16 +41,16 @@ export default function ProductsPage() {
               <div key={product.id} className="group block">
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
                   <div className={`${product.color} p-6 text-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
-                    {product.image.startsWith('http') ? (
+                    {product.image && product.image.startsWith('http') ? (
                       <img
                         src={product.image}
                         alt={product.name}
                         className="w-full h-16 object-cover rounded mb-2"
                       />
                     ) : (
-                      <div className="text-4xl mb-2">{product.image}</div>
+                      <div className="text-4xl mb-2">{product.icon}</div>
                     )}
-                    <div className="text-white text-xs font-medium">{product.category}</div>
+                    <div className="text-white text-xs font-medium">{product.category.name}</div>
                   </div>
                   <div className="p-6">
                     <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors text-lg">
@@ -57,7 +58,7 @@ export default function ProductsPage() {
                     </h3>
                     <p className="text-sm text-gray-600 mb-4">{product.description}</p>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xl font-bold text-gray-900">{product.price}</span>
+                      <span className="text-xl font-bold text-gray-900">${product.price.toFixed(2)}</span>
                       <span className="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-medium">Popular</span>
                     </div>
                     <Link
@@ -81,16 +82,16 @@ export default function ProductsPage() {
               <div key={product.id} className="group block">
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                   <div className={`${product.color} p-6 text-center relative overflow-hidden`}>
-                    {product.image.startsWith('http') ? (
+                    {product.image && product.image.startsWith('http') ? (
                       <img
                         src={product.image}
                         alt={product.name}
                         className="w-full h-16 object-cover rounded mb-2"
                       />
                     ) : (
-                      <div className="text-3xl mb-2">{product.image}</div>
+                      <div className="text-3xl mb-2">{product.icon}</div>
                     )}
-                    <div className="text-white text-xs font-medium">{product.category}</div>
+                    <div className="text-white text-xs font-medium">{product.category.name}</div>
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-purple-600 transition-colors">
@@ -98,18 +99,18 @@ export default function ProductsPage() {
                     </h3>
                     <p className="text-sm text-gray-600 mb-3">{product.description}</p>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-lg font-bold text-gray-900">{product.price}</span>
+                      <span className="text-lg font-bold text-gray-900">${product.price.toFixed(2)}</span>
                       {product.popular && (
                         <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Popular</span>
                       )}
                     </div>
                     <div className="flex flex-wrap gap-1 mb-4">
-                      {product.tags.map((tag, index) => (
+                      {product.tags.map((tag) => (
                         <span
-                          key={index}
+                          key={tag.id}
                           className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded"
                         >
-                          {tag}
+                          {tag.name}
                         </span>
                       ))}
                     </div>

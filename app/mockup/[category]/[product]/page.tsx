@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getProductById, getCategoryById } from "@/lib/mockup-config";
+import { getMockupTemplateBySlug, getMockupCategoryBySlug } from "@/lib/mockups";
 import { notFound, redirect } from "next/navigation";
 
 // Dynamic import for all mockup generators
@@ -37,24 +37,24 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
 
   const resolvedParams = await params;
 
-  // Find the product configuration
-  const product = getProductById(resolvedParams.product);
-  const category = getCategoryById(resolvedParams.category);
+  // Find the template from database
+  const template = await getMockupTemplateBySlug(resolvedParams.product);
+  const category = await getMockupCategoryBySlug(resolvedParams.category);
 
-  if (!product || !category) {
+  if (!template || !category) {
     notFound();
   }
 
   // Dynamically import the correct generator component
-  const GeneratorComponent = (await generators[product.component as keyof typeof generators]()).default;
+  const GeneratorComponent = (await generators[template.component as keyof typeof generators]()).default;
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">{product.name} Mockups</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">{template.name} Mockups</h1>
           <p className="text-xl text-gray-600">
-            {product.description}
+            {template.description}
           </p>
         </div>
         <GeneratorComponent
@@ -66,30 +66,30 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
   );
 }
 
-// Generate static params for all products
+// Generate static params for all templates
 export async function generateStaticParams() {
-  const { getAllProducts } = await import("@/lib/mockup-config");
-  const products = getAllProducts();
+  const { getAllMockupTemplates } = await import("@/lib/mockups");
+  const templates = await getAllMockupTemplates();
 
-  return products.map((product) => ({
-    category: product.categoryId,
-    product: product.id,
+  return templates.map((template) => ({
+    category: template.category.slug,
+    product: template.slug,
   }));
 }
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }: ProductPageProps) {
   const resolvedParams = await params;
-  const product = getProductById(resolvedParams.product);
+  const template = await getMockupTemplateBySlug(resolvedParams.product);
 
-  if (!product) {
+  if (!template) {
     return {
-      title: 'Product Not Found',
+      title: 'Template Not Found',
     };
   }
 
   return {
-    title: `${product.name} Mockup Generator`,
-    description: product.description,
+    title: `${template.name} Mockup Generator`,
+    description: template.description,
   };
 }

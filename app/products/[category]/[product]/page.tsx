@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getProductById, getCategoryById, getProductsByCategory } from "@/lib/product-config";
+import { getProductBySlug, getCategoryBySlug, getProductsByCategorySlug } from "@/lib/products";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { AuthButton } from "@/components/AuthButton";
@@ -16,12 +16,10 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
   const session = await getServerSession(authOptions);
   const resolvedParams = await params;
 
-  // Find the product configuration
-  const product = getProductById(resolvedParams.product);
-  const category = getCategoryById(resolvedParams.category);
-  const relatedProducts = getProductsByCategory(resolvedParams.category)
-    .filter(p => p.id !== resolvedParams.product)
-    .slice(0, 4);
+  // Find the product from database
+  const product = await getProductBySlug(resolvedParams.product);
+  const category = await getCategoryBySlug(resolvedParams.category);
+  const relatedProducts = await getProductsByCategorySlug(resolvedParams.category, resolvedParams.product);
 
   if (!product || !category) {
     notFound();
@@ -82,10 +80,10 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
                 )}
               </div>
               <div className="flex items-center space-x-2 mb-6">
-                <span className="text-3xl font-bold text-gray-900">{product.price}</span>
+                <span className="text-3xl font-bold text-gray-900">${product.price.toFixed(2)}</span>
                 {product.salePrice && (
                   <>
-                    <span className="text-lg text-gray-500 line-through">{product.salePrice}</span>
+                    <span className="text-lg text-gray-500 line-through">${product.salePrice.toFixed(2)}</span>
                     <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
                       Sale
                     </span>
@@ -125,7 +123,7 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
                       disabled={!variant.inStock}
                     >
                       {variant.name}
-                      <span className="block text-xs text-gray-500 mt-1">{variant.price}</span>
+                      <span className="block text-xs text-gray-500 mt-1">${variant.price.toFixed(2)}</span>
                     </button>
                   ))}
                 </div>
@@ -154,12 +152,12 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2">
-              {product.tags.map((tag, index) => (
+              {product.tags.map((tag) => (
                 <span
-                  key={index}
+                  key={tag.id}
                   className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800"
                 >
-                  {tag}
+                  {tag.name}
                 </span>
               ))}
             </div>
@@ -208,13 +206,13 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
               {relatedProducts.map((relatedProduct) => (
                 <Link
                   key={relatedProduct.id}
-                  href={relatedProduct.path}
+                  href={`/products/${relatedProduct.category.slug}/${relatedProduct.slug}`}
                   className="group block"
                 >
                   <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-1">
                     <div className={`${relatedProduct.color} p-6 text-center`}>
-                      <div className="text-3xl mb-2">{relatedProduct.image}</div>
-                      <div className="text-white text-xs font-medium">{relatedProduct.category}</div>
+                      <div className="text-3xl mb-2">{relatedProduct.icon}</div>
+                      <div className="text-white text-xs font-medium">{relatedProduct.category.name}</div>
                     </div>
                     <div className="p-4">
                       <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-purple-600 transition-colors">
@@ -222,7 +220,7 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
                       </h3>
                       <p className="text-sm text-gray-600 mb-3 line-clamp-2">{relatedProduct.description}</p>
                       <div className="flex items-center justify-between">
-                        <span className="text-lg font-bold text-gray-900">{relatedProduct.price}</span>
+                        <span className="text-lg font-bold text-gray-900">${relatedProduct.price.toFixed(2)}</span>
                         {relatedProduct.popular && (
                           <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Popular</span>
                         )}
@@ -241,19 +239,19 @@ export default async function DynamicProductPage({ params }: ProductPageProps) {
 
 // Generate static params for all products
 export async function generateStaticParams() {
-  const { getAllProducts } = await import("@/lib/product-config");
-  const products = getAllProducts();
+  const { getAllProducts } = await import("@/lib/products");
+  const products = await getAllProducts();
 
   return products.map((product) => ({
-    category: product.categoryId,
-    product: product.id,
+    category: product.category.slug,
+    product: product.slug,
   }));
 }
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }: ProductPageProps) {
   const resolvedParams = await params;
-  const product = getProductById(resolvedParams.product);
+  const product = await getProductBySlug(resolvedParams.product);
 
   if (!product) {
     return {
@@ -262,7 +260,7 @@ export async function generateMetadata({ params }: ProductPageProps) {
   }
 
   return {
-    title: `${product.name} - ${product.category}`,
+    title: `${product.name} - ${product.category.name}`,
     description: product.description,
   };
 }

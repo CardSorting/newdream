@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getAllProducts, getCategories, getPopularProducts } from "@/lib/mockup-config";
+import { getAllMockupTemplates, getAllMockupCategories, getPopularMockupTemplates } from "@/lib/mockups";
 
 export default async function MockupLandingPage() {
   const session = await getServerSession(authOptions);
@@ -11,9 +11,9 @@ export default async function MockupLandingPage() {
     redirect("/auth/signin");
   }
 
-  const products = getAllProducts();
-  const categories = getCategories();
-  const popularProducts = getPopularProducts();
+  const templates = await getAllMockupTemplates();
+  const categories = await getAllMockupCategories();
+  const popularTemplates = await getPopularMockupTemplates();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -21,12 +21,13 @@ export default async function MockupLandingPage() {
         <div className="mb-8">
           <div className="flex flex-wrap gap-2 justify-center">
             {categories.map((category) => (
-              <button
+              <Link
                 key={category.id}
+                href={category.path}
                 className="px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors"
               >
-                {category.name} ({category.subcategories.length})
-              </button>
+                {category.name}
+              </Link>
             ))}
           </div>
         </div>
@@ -35,24 +36,24 @@ export default async function MockupLandingPage() {
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Popular Products</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {popularProducts.map((product) => (
+            {popularTemplates.map((template) => (
               <Link
-                key={product.id}
-                href={product.path}
+                key={template.id}
+                href={`/mockup/${template.category.slug}/${template.slug}`}
                 className="group block"
               >
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200">
-                  <div className={`${product.color} p-6 text-center`}>
-                    <div className="text-4xl mb-2">{product.image}</div>
-                    <div className="text-white text-xs font-medium">{product.category}</div>
+                  <div className={`${template.color} p-6 text-center`}>
+                    <div className="text-4xl mb-2">{template.icon}</div>
+                    <div className="text-white text-xs font-medium">{template.category.name}</div>
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
-                      {product.name}
+                      {template.name}
                     </h3>
-                    <p className="text-sm text-gray-600 mb-2">{product.description}</p>
+                    <p className="text-sm text-gray-600 mb-2">{template.description}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-gray-900">{product.price}</span>
+                      <span className="text-lg font-bold text-gray-900">{template.price ? `$${template.price.toFixed(2)}` : 'Free'}</span>
                       <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Popular</span>
                     </div>
                   </div>
@@ -66,35 +67,35 @@ export default async function MockupLandingPage() {
         <div>
           <h2 className="text-2xl font-bold text-gray-900 mb-6">All Products</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {products.map((product) => (
+            {templates.map((template) => (
               <Link
-                key={product.id}
-                href={product.path}
+                key={template.id}
+                href={`/mockup/${template.category.slug}/${template.slug}`}
                 className="group block"
               >
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-200 hover:-translate-y-1">
-                  <div className={`${product.color} p-6 text-center`}>
-                    <div className="text-3xl mb-2">{product.image}</div>
-                    <div className="text-white text-xs font-medium">{product.category}</div>
+                  <div className={`${template.color} p-6 text-center`}>
+                    <div className="text-3xl mb-2">{template.icon}</div>
+                    <div className="text-white text-xs font-medium">{template.category.name}</div>
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
-                      {product.name}
+                      {template.name}
                     </h3>
-                    <p className="text-sm text-gray-600 mb-3">{product.description}</p>
+                    <p className="text-sm text-gray-600 mb-3">{template.description}</p>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-lg font-bold text-gray-900">{product.price}</span>
-                      {product.popular && (
+                      <span className="text-lg font-bold text-gray-900">{template.price ? `$${template.price.toFixed(2)}` : 'Free'}</span>
+                      {template.popular && (
                         <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Popular</span>
                       )}
                     </div>
                     <div className="flex flex-wrap gap-1">
-                      {product.tags.map((tag, index) => (
+                      {template.tags.map((tag) => (
                         <span
-                          key={index}
+                          key={tag.id}
                           className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded"
                         >
-                          {tag}
+                          {tag.name}
                         </span>
                       ))}
                     </div>

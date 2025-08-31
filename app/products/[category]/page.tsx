@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getCategoryById, getProductsByCategory } from "@/lib/product-config";
+import { getCategoryBySlug } from "@/lib/products";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { AuthButton } from "@/components/AuthButton";
@@ -15,14 +15,14 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
   const session = await getServerSession(authOptions);
   const resolvedParams = await params;
 
-  // Find the category configuration
-  const category = getCategoryById(resolvedParams.category);
+  // Find the category from database
+  const category = await getCategoryBySlug(resolvedParams.category);
 
   if (!category) {
     notFound();
   }
 
-  const products = getProductsByCategory(resolvedParams.category);
+  const products = category.products;
   const popularProducts = products.filter(p => p.popular);
   const inStockProducts = products.filter(p => p.inStock);
 
@@ -73,20 +73,20 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
             <div key={product.id} className="group block">
               <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
                 <Link
-                  href={product.path}
+                  href={`/products/${category.slug}/${product.slug}`}
                   className="block"
                 >
                   <div className={`${product.color} p-6 text-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
-                    {product.image.startsWith('http') ? (
+                    {product.image && product.image.startsWith('http') ? (
                       <img
                         src={product.image}
                         alt={product.name}
                         className="w-full h-16 object-cover rounded mb-2"
                       />
                     ) : (
-                      <div className="text-4xl mb-2">{product.image}</div>
+                      <div className="text-4xl mb-2">{product.icon}</div>
                     )}
-                    <div className="text-white text-xs font-medium">{product.category}</div>
+                    <div className="text-white text-xs font-medium">{product.category.name}</div>
                   </div>
                   <div className="p-4">
                     <div className="flex items-center justify-between mb-2">
@@ -123,9 +123,9 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
                     {/* Price */}
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center space-x-2">
-                        <span className="text-lg font-bold text-gray-900">{product.price}</span>
+                        <span className="text-lg font-bold text-gray-900">${product.price.toFixed(2)}</span>
                         {product.salePrice && (
-                          <span className="text-sm text-gray-500 line-through">{product.salePrice}</span>
+                          <span className="text-sm text-gray-500 line-through">${product.salePrice.toFixed(2)}</span>
                         )}
                       </div>
                       {product.salePrice && (
@@ -183,18 +183,18 @@ export default async function DynamicCategoryPage({ params }: CategoryPageProps)
 
 // Generate static params for all categories
 export async function generateStaticParams() {
-  const { getCategories } = await import("@/lib/product-config");
-  const categories = getCategories();
+  const { getAllCategories } = await import("@/lib/products");
+  const categories = await getAllCategories();
 
   return categories.map((category) => ({
-    category: category.id,
+    category: category.slug,
   }));
 }
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }: CategoryPageProps) {
   const resolvedParams = await params;
-  const category = getCategoryById(resolvedParams.category);
+  const category = await getCategoryBySlug(resolvedParams.category);
 
   if (!category) {
     return {
