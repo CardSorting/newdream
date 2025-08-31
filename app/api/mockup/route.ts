@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     await s3Client.send(uploadCommand);
 
     // Parse metadata if provided
-    let parsedMetadata: Record<string, any> = {};
+    let parsedMetadata: Record<string, unknown> = {};
     if (metadata) {
       try {
         parsedMetadata = JSON.parse(metadata);

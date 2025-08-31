@@ -88,7 +88,8 @@ export async function startMockupWorker() {
             generatorId: result.generator_id,
             jobId: result.job_id,
             requestId,
-            metadata: metadata || {},
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            metadata: metadata as any,
           },
         })
 

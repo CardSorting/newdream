@@ -1,9 +1,6 @@
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
 import { getCategoryBySlug } from "@/lib/products";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
-import { AuthButton } from "@/components/AuthButton";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -12,7 +9,6 @@ interface CategoryPageProps {
 }
 
 export default async function DynamicCategoryPage({ params }: CategoryPageProps) {
-  const session = await getServerSession(authOptions);
   const resolvedParams = await params;
 
   // Find the category from database

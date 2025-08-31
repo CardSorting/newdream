@@ -1,9 +1,6 @@
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
 import { getProductBySlug, getCategoryBySlug, getProductsByCategorySlug } from "@/lib/products";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
-import { AuthButton } from "@/components/AuthButton";
 
 interface ProductPageProps {
   params: Promise<{
@@ -13,7 +10,6 @@ interface ProductPageProps {
 }
 
 export default async function DynamicProductPage({ params }: ProductPageProps) {
-  const session = await getServerSession(authOptions);
   const resolvedParams = await params;
 
   // Find the product from database

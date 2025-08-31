@@ -79,12 +79,6 @@ export { MockupCategory, AspectRatio } from "../../types/mockup";
 import { EditingService } from "../../types/mockup";
 
 export function createAllGenerators(editingService: EditingService) {
-  // Import the classes dynamically to avoid circular dependencies
-  const { PhoneCaseMockupGenerator, PinbackButtonGenerator, NotebookMockupGenerator, MugMockupGenerator, MagnetMockupGenerator, CoastersMockupGenerator, ToteBagMockupGenerator } = require("./accessory-generators");
-  const { ShirtMockupGenerator, HoodieMockupGenerator, SweatshirtMockupGenerator } = require("./apparel-generators");
-  const { PosterFramedGenerator, CanvasGalleryGenerator, BusinessCardMockupGenerator, StickerMockupGenerator } = require("./print-generators");
-  const { PlaymatProductShowcaseGenerator, PlaymatLifestyleGenerator } = require("./playmat-generators");
-  const { GeneralMockupGenerator } = require("./general-generator");
 
   return [
     // Accessory generators
@@ -116,9 +110,12 @@ export function createAllGenerators(editingService: EditingService) {
   ];
 }
 
+// Import the base type for generators
+import { MockupGenerator } from "../../types/mockup";
+
 // Function to get generators by category
 export function getGeneratorsByCategory(
-  generators: any[],
+  generators: MockupGenerator[],
   category: MockupCategory
 ) {
   return generators.filter(generator => 
@@ -128,7 +125,7 @@ export function getGeneratorsByCategory(
 
 // Function to get generators by aspect ratio
 export function getGeneratorsByAspectRatio(
-  generators: any[],
+  generators: MockupGenerator[],
   aspectRatio: AspectRatio
 ) {
   return generators.filter(generator => 
@@ -138,7 +135,7 @@ export function getGeneratorsByAspectRatio(
 
 // Function to find the best generator for a context
 export function findBestGenerator(
-  generators: any[],
+  generators: MockupGenerator[],
   context: MockupContext
 ) {
   const compatibleGenerators = generators.filter(generator => 

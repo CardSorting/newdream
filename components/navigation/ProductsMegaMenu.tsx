@@ -2,10 +2,9 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { getProductsByCategory } from '@/lib/product-config';
 
-// Initialize categories with dynamic subcategories
-const getCategoriesWithProducts = () => [
+// Static categories data for client-side navigation
+const productCategories = [
   {
     id: 'accessories',
     name: 'Accessories',
@@ -13,12 +12,16 @@ const getCategoriesWithProducts = () => [
     icon: '🎨',
     color: 'from-blue-500 to-purple-600',
     path: '/products/accessories',
-    productCount: 7,
     popular: true,
-    subcategories: getProductsByCategory('accessories').map(product => ({
-      name: product.name,
-      path: product.path
-    }))
+    subcategories: [
+      { name: 'Phone Case', path: '/products/accessories/phone-case' },
+      { name: 'Coffee Mug', path: '/products/accessories/mug' },
+      { name: 'Refrigerator Magnet', path: '/products/accessories/magnet' },
+      { name: 'Cork Coaster', path: '/products/accessories/coasters' },
+      { name: 'Canvas Tote Bag', path: '/products/accessories/tote-bag' },
+      { name: 'Spiral Notebook', path: '/products/accessories/notebook' },
+      { name: 'Pinback Button', path: '/products/accessories/pinback-button' }
+    ]
   },
   {
     id: 'apparel',
@@ -27,12 +30,12 @@ const getCategoriesWithProducts = () => [
     icon: '👕',
     color: 'from-purple-500 to-pink-600',
     path: '/products/apparel',
-    productCount: 3,
     popular: true,
-    subcategories: getProductsByCategory('apparel').map(product => ({
-      name: product.name,
-      path: product.path
-    }))
+    subcategories: [
+      { name: 'Classic T-Shirt', path: '/products/apparel/t-shirt' },
+      { name: 'Pullover Hoodie', path: '/products/apparel/hoodie' },
+      { name: 'Crewneck Sweatshirt', path: '/products/apparel/sweatshirt' }
+    ]
   },
   {
     id: 'print',
@@ -41,12 +44,12 @@ const getCategoriesWithProducts = () => [
     icon: '🖨️',
     color: 'from-pink-500 to-red-600',
     path: '/products/print',
-    productCount: 3,
     popular: true,
-    subcategories: getProductsByCategory('print').map(product => ({
-      name: product.name,
-      path: product.path
-    }))
+    subcategories: [
+      { name: 'Wall Poster', path: '/products/print/poster' },
+      { name: 'Vinyl Sticker', path: '/products/print/sticker' },
+      { name: 'Business Card', path: '/products/print/business-card' }
+    ]
   },
   {
     id: 'playmats',
@@ -55,18 +58,16 @@ const getCategoriesWithProducts = () => [
     icon: '🎮',
     color: 'from-green-500 to-blue-600',
     path: '/products/playmats',
-    productCount: 1,
-    subcategories: getProductsByCategory('playmats').map(product => ({
-      name: product.name,
-      path: product.path
-    }))
+    popular: false,
+    subcategories: [
+      { name: 'Gaming Playmat', path: '/products/playmats/gaming' }
+    ]
   }
 ];
 
-const featuredCategories = getCategoriesWithProducts().filter(cat => cat.popular);
+const featuredCategories = productCategories.filter(cat => cat.popular);
 
 export default function ProductsMegaMenu() {
-  const productCategories = getCategoriesWithProducts();
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -156,7 +157,7 @@ export default function ProductsMegaMenu() {
             <h3 className="text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               Browse Products
             </h3>
-            <p className="text-xs text-gray-500 mt-0.5">14+ product types available</p>
+            <p className="text-xs text-gray-500 mt-0.5">{productCategories.reduce((total, cat) => total + cat.subcategories.length, 0)}+ product types available</p>
           </div>
 
           <div className="flex">
@@ -194,7 +195,7 @@ export default function ProductsMegaMenu() {
                     </div>
                     <div className="flex-1">
                       <div className="text-xs font-semibold text-gray-800">{category.name}</div>
-                      <div className="text-xs text-gray-500">{category.productCount} products</div>
+                      <div className="text-xs text-gray-500">{category.subcategories.length} products</div>
                     </div>
                     <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

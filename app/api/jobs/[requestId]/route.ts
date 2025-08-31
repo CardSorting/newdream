@@ -40,7 +40,7 @@ export async function GET(
       status,
       output: jobOutput,
       completedOn: jobs.completedOn,
-      failedReason: (jobOutput as any)?.error,
+      failedReason: jobOutput && typeof jobOutput === 'object' && 'error' in jobOutput ? (jobOutput as { error: string }).error : undefined,
     })
   } catch (error) {
     console.error("Error checking job status:", error)

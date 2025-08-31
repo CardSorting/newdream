@@ -10,13 +10,13 @@ const productCategories = [
     path: '/mockup/accessories',
     icon: '📱',
     products: [
-      { name: 'Phone Cases', path: '/mockup/accessories/phone-case' },
-      { name: 'Mugs', path: '/mockup/accessories/mug' },
-      { name: 'Magnets', path: '/mockup/accessories/magnet' },
-      { name: 'Coasters', path: '/mockup/accessories/coasters' },
-      { name: 'Tote Bags', path: '/mockup/accessories/tote-bag' },
-      { name: 'Notebooks', path: '/mockup/accessories/notebook' },
-      { name: 'Pinback Buttons', path: '/mockup/accessories/pinback-button' }
+      { name: 'Phone Case', path: '/mockup/accessories/phone-case' },
+      { name: 'Coffee Mug', path: '/mockup/accessories/mug' },
+      { name: 'Refrigerator Magnet', path: '/mockup/accessories/magnet' },
+      { name: 'Cork Coaster', path: '/mockup/accessories/coasters' },
+      { name: 'Canvas Tote Bag', path: '/mockup/accessories/tote-bag' },
+      { name: 'Spiral Notebook', path: '/mockup/accessories/notebook' },
+      { name: 'Pinback Button', path: '/mockup/accessories/pinback-button' }
     ]
   },
   {
@@ -24,9 +24,9 @@ const productCategories = [
     path: '/mockup/apparel',
     icon: '👕',
     products: [
-      { name: 'T-Shirts', path: '/mockup/apparel/t-shirt' },
-      { name: 'Hoodies', path: '/mockup/apparel/hoodie' },
-      { name: 'Sweatshirts', path: '/mockup/apparel/sweatshirt' }
+      { name: 'Classic T-Shirt', path: '/mockup/apparel/t-shirt' },
+      { name: 'Pullover Hoodie', path: '/mockup/apparel/hoodie' },
+      { name: 'Crewneck Sweatshirt', path: '/mockup/apparel/sweatshirt' }
     ]
   },
   {
@@ -34,9 +34,9 @@ const productCategories = [
     path: '/mockup/print',
     icon: '🖼️',
     products: [
-      { name: 'Posters', path: '/mockup/print/poster' },
-      { name: 'Stickers', path: '/mockup/print/sticker' },
-      { name: 'Business Cards', path: '/mockup/print/business-card' }
+      { name: 'Wall Poster', path: '/mockup/print/poster' },
+      { name: 'Vinyl Sticker', path: '/mockup/print/sticker' },
+      { name: 'Business Card', path: '/mockup/print/business-card' }
     ]
   },
   {
@@ -44,7 +44,7 @@ const productCategories = [
     path: '/mockup/playmats',
     icon: '🎲',
     products: [
-      { name: 'Gaming Playmats', path: '/mockup/playmats/gaming' }
+      { name: 'Gaming Playmat', path: '/mockup/playmats/gaming' }
     ]
   }
 ];

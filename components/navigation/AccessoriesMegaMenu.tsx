@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { getProductsByCategory, getPopularProducts } from '@/lib/product-config';
 
 export default function AccessoriesMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,8 +30,16 @@ export default function AccessoriesMegaMenu() {
     };
   }, []);
 
-  // Get accessories from centralized config
-  const accessories = getProductsByCategory('accessories');
+  // Static accessories data for navigation
+  const accessories = [
+    { id: '1', name: 'Phone Case', path: '/products/accessories/phone-case', popular: true, icon: '📱', color: 'bg-blue-500' },
+    { id: '2', name: 'Coffee Mug', path: '/products/accessories/mug', popular: true, icon: '☕', color: 'bg-orange-500' },
+    { id: '3', name: 'Refrigerator Magnet', path: '/products/accessories/magnet', popular: false, icon: '🧲', color: 'bg-red-500' },
+    { id: '4', name: 'Cork Coaster', path: '/products/accessories/coasters', popular: false, icon: '🪵', color: 'bg-amber-500' },
+    { id: '5', name: 'Canvas Tote Bag', path: '/products/accessories/tote-bag', popular: false, icon: '👜', color: 'bg-green-500' },
+    { id: '6', name: 'Spiral Notebook', path: '/products/accessories/notebook', popular: false, icon: '📓', color: 'bg-purple-500' },
+    { id: '7', name: 'Pinback Button', path: '/products/accessories/pinback-button', popular: false, icon: '📌', color: 'bg-pink-500' }
+  ];
   const featuredAccessories = accessories.filter(item => item.popular);
 
   return (
@@ -84,7 +91,7 @@ export default function AccessoriesMegaMenu() {
                   >
                     <div className={`w-8 h-8 ${item.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
                       <span className="text-white text-sm">
-                        {item.image.startsWith('http') ? '📱' : item.image}
+                        {item.icon}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -109,7 +116,7 @@ export default function AccessoriesMegaMenu() {
                   >
                     <div className={`w-8 h-8 ${item.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
                       <span className="text-white text-sm">
-                        {item.image.startsWith('http') ? '📱' : item.image}
+                        {item.icon}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">

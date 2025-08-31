@@ -29,7 +29,7 @@ export interface MockupGenerationJob {
   prompt: string
   originalImageKey: string // Backblaze key for the uploaded original image
   requestId: string
-  metadata?: Record<string, any>
+  metadata?: Record<string, unknown>
 }
 
 export async function addMockupGenerationJob(data: MockupGenerationJob) {

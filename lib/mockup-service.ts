@@ -110,8 +110,8 @@ export class MockupService {
     aspectRatio: AspectRatio,
     originalPrompt: string,
     baseImageBytes: Buffer,
-    userInfo: { user_name: string; user_id: string; preferences?: Record<string, any> },
-    metadata?: Record<string, any>
+    userInfo: { user_name: string; user_id: string; preferences?: Record<string, unknown> },
+    metadata?: Record<string, unknown>
   ): Promise<MockupResult> {
     const context: MockupContext = {
       category,

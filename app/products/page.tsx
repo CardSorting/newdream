@@ -5,7 +5,6 @@ export default async function ProductsPage() {
   const products = await getAllProducts();
   const categories = await getAllCategories();
   const popularProducts = products.filter(p => p.popular);
-  const saleProducts = products.filter(p => p.salePrice);
 
   return (
     <div className="min-h-screen bg-gray-50">
