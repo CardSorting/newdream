@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import { Decimal } from '@prisma/client/runtime/library'
 
 const prisma = new PrismaClient()
 
@@ -7,8 +8,8 @@ export interface ProductWithDetails {
   name: string
   slug: string
   description: string
-  price: number
-  salePrice: number | null
+  price: Decimal
+  salePrice: Decimal | null
   image: string
   color: string
   icon: string
@@ -27,7 +28,7 @@ export interface ProductWithDetails {
   variants: {
     id: string
     name: string
-    price: number
+    price: Decimal
     image: string | null
     inStock: boolean
   }[]
@@ -40,7 +41,7 @@ export interface ProductWithDetails {
       id: string
       value: string
       displayName: string
-      priceAdjustment: number | null
+      priceAdjustment: Decimal | null
       inStock: boolean
     }[]
   }[]

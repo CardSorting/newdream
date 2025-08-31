@@ -17,7 +17,7 @@ export default async function ProductsPage() {
             <p className="text-lg text-gray-600">Discover the wide variety of products you can create custom design here</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
-            {categories.map((category) => (
+            {categories.map((category: { id: string; name: string; path: string }) => (
               <Link
                 key={category.id}
                 href={category.path}

@@ -186,7 +186,7 @@ export async function generateStaticParams() {
   const { getAllCategories } = await import("@/lib/products");
   const categories = await getAllCategories();
 
-  return categories.map((category) => ({
+  return categories.map((category: { slug: string }) => ({
     category: category.slug,
   }));
 }

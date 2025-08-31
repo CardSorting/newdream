@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import { Decimal } from '@prisma/client/runtime/library'
 
 const prisma = new PrismaClient()
 
@@ -7,7 +8,7 @@ export interface MockupTemplateWithDetails {
   name: string
   slug: string
   description: string
-  price: number | null
+  price: Decimal | null
   image: string
   color: string
   icon: string

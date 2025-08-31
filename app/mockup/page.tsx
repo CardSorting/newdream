@@ -20,7 +20,7 @@ export default async function MockupLandingPage() {
         {/* Category Filter */}
         <div className="mb-8">
           <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map((category) => (
+            {categories.map((category: { id: string; name: string; path: string }) => (
               <Link
                 key={category.id}
                 href={category.path}

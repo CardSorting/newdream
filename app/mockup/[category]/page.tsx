@@ -100,7 +100,7 @@ export async function generateStaticParams() {
   const { getAllMockupCategories } = await import("@/lib/mockups");
   const categories = await getAllMockupCategories();
 
-  return categories.map((category) => ({
+  return categories.map((category: { slug: string }) => ({
     category: category.slug,
   }));
 }
