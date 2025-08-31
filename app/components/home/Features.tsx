@@ -195,7 +195,7 @@ export default function Features() {
                   step: "1", 
                   title: "Create AI Art", 
                   desc: "Type your ideas and watch AI transform them into stunning, professional artwork in seconds",
-                  image: "https://images.unsplash.com/photo-1686191128892-7ca42b6ed4e9?w=120&h=120&fit=crop&auto=format",
+                  image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=120&h=120&fit=crop&auto=format",
                   gradient: "from-purple-500 to-violet-600",
                   bgGradient: "from-purple-50 to-violet-50",
                   time: "~30 seconds"
