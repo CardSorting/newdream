@@ -3,166 +3,69 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 
-const products = [
-  // Accessories
+const productCategories = [
   {
-    id: 'phone-case',
-    name: 'Phone Case',
-    category: 'Accessories',
-    path: '/products',
-    description: 'Custom phone cases for iPhone and Android',
-    image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=48&h=48&fit=crop&auto=format',
-    color: 'from-blue-500 to-blue-600',
-    popular: true,
-    icon: '📱'
-  },
-  {
-    id: 'mug',
-    name: 'Coffee Mug',
-    category: 'Accessories',
-    path: '/products',
-    description: 'Ceramic mugs with your custom design',
-    image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=48&h=48&fit=crop&auto=format',
-    color: 'from-orange-500 to-orange-600',
-    popular: true,
-    icon: '☕'
-  },
-  {
-    id: 'magnet',
-    name: 'Refrigerator Magnet',
-    category: 'Accessories',
-    path: '/products',
-    description: 'High-quality magnetic designs',
-    image: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=48&h=48&fit=crop&auto=format',
-    color: 'from-red-500 to-red-600',
-    icon: '🧲'
-  },
-  {
-    id: 'tote-bag',
-    name: 'Canvas Tote Bag',
-    category: 'Accessories',
-    path: '/products',
-    description: 'Eco-friendly shopping companion',
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=48&h=48&fit=crop&auto=format',
-    color: 'from-green-500 to-green-600',
-    icon: '👜'
-  },
-  {
-    id: 'notebook',
-    name: 'Spiral Notebook',
-    category: 'Accessories',
-    path: '/products',
-    description: 'Personalized notebooks for creativity',
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=48&h=48&fit=crop&auto=format',
-    color: 'from-purple-500 to-purple-600',
-    icon: '📓'
-  },
-  
-  // Apparel
-  {
-    id: 't-shirt',
-    name: 'Classic T-Shirt',
-    category: 'Apparel',
-    path: '/products',
-    description: 'Premium cotton t-shirts',
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=48&h=48&fit=crop&auto=format',
-    color: 'from-indigo-500 to-indigo-600',
-    popular: true,
-    icon: '👕'
-  },
-  {
-    id: 'hoodie',
-    name: 'Pullover Hoodie',
-    category: 'Apparel',
-    path: '/products',
-    description: 'Comfortable fleece hoodies',
-    image: '🧥',
-    color: 'from-gray-600 to-gray-700',
-    popular: true,
-    icon: '🧥'
-  },
-  {
-    id: 'sweatshirt',
-    name: 'Crewneck Sweatshirt',
-    category: 'Apparel',
-    path: '/products',
-    description: 'Soft crewneck sweatshirts',
-    image: '👔',
-    color: 'from-blue-600 to-blue-700',
-    icon: '👔'
-  },
-  
-  // Print
-  {
-    id: 'poster',
-    name: 'Wall Poster',
-    category: 'Print',
-    path: '/products',
-    description: 'High-quality wall art prints',
-    image: '🖼️',
-    color: 'from-yellow-500 to-yellow-600',
-    popular: true,
-    icon: '🖼️'
-  },
-  {
-    id: 'sticker',
-    name: 'Vinyl Sticker',
-    category: 'Print',
-    path: '/products',
-    description: 'Durable vinyl stickers',
-    image: '🏷️',
-    color: 'from-green-600 to-green-700',
-    icon: '🏷️'
-  },
-  {
-    id: 'business-card',
-    name: 'Business Card',
-    category: 'Print',
-    path: '/products',
-    description: 'Professional business cards',
-    image: '💼',
-    color: 'from-slate-600 to-slate-700',
-    icon: '💼'
-  },
-  
-  // Playmats
-  {
-    id: 'gaming-playmat',
-    name: 'Gaming Playmat',
-    category: 'Playmats',
-    path: '/products',
-    description: 'Custom gaming surface mats',
-    image: '🎮',
-    color: 'from-purple-600 to-purple-700',
-    popular: true,
-    icon: '🎮'
-  }
-];
-
-const categories = [
-  { 
-    name: 'Accessories', 
-    products: products.filter(p => p.category === 'Accessories'),
+    id: 'accessories',
+    name: 'Accessories',
+    description: 'Personalized everyday items',
     icon: '🎨',
+    color: 'from-blue-500 to-purple-600',
+    path: '/products',
+    productCount: 7,
+    popular: true,
+    subcategories: [
+      { name: 'Phone Cases', path: '/mockup/accessories/phone-case' },
+      { name: 'Coffee Mugs', path: '/mockup/accessories/mug' },
+      { name: 'Fridge Magnets', path: '/mockup/accessories/magnet' },
+      { name: 'Tote Bags', path: '/mockup/accessories/tote-bag' },
+      { name: 'Notebooks', path: '/mockup/accessories/notebook' }
+    ]
   },
-  { 
-    name: 'Apparel', 
-    products: products.filter(p => p.category === 'Apparel'),
+  {
+    id: 'apparel',
+    name: 'Apparel',
+    description: 'Clothing and wearable items',
     icon: '👕',
+    color: 'from-purple-500 to-pink-600',
+    path: '/products',
+    productCount: 3,
+    popular: true,
+    subcategories: [
+      { name: 'T-Shirts', path: '/mockup/apparel/t-shirt' },
+      { name: 'Hoodies', path: '/mockup/apparel/hoodie' },
+      { name: 'Sweatshirts', path: '/mockup/apparel/sweatshirt' }
+    ]
   },
-  { 
-    name: 'Print', 
-    products: products.filter(p => p.category === 'Print'),
+  {
+    id: 'print',
+    name: 'Print',
+    description: 'Paper and printed materials',
     icon: '🖨️',
+    color: 'from-pink-500 to-red-600',
+    path: '/products',
+    productCount: 3,
+    popular: true,
+    subcategories: [
+      { name: 'Wall Posters', path: '/mockup/print/poster' },
+      { name: 'Vinyl Stickers', path: '/mockup/print/sticker' },
+      { name: 'Business Cards', path: '/mockup/print/business-card' }
+    ]
   },
-  { 
-    name: 'Playmats', 
-    products: products.filter(p => p.category === 'Playmats'),
+  {
+    id: 'playmats',
+    name: 'Playmats',
+    description: 'Gaming and tabletop surfaces',
     icon: '🎮',
+    color: 'from-green-500 to-blue-600',
+    path: '/products',
+    productCount: 1,
+    subcategories: [
+      { name: 'Gaming Playmats', path: '/mockup/playmats/gaming' }
+    ]
   }
 ];
 
-const featuredProducts = products.filter(p => p.popular);
+const featuredCategories = productCategories.filter(cat => cat.popular);
 
 export default function ProductsMegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -183,7 +86,7 @@ export default function ProductsMegaMenu() {
     timeoutRef.current = setTimeout(() => {
       setIsOpen(false);
       setHoveredCategory(null);
-    }, 150);
+    }, 75);
   };
 
   const handleCategoryMouseEnter = (categoryName: string) => {
@@ -261,7 +164,7 @@ export default function ProductsMegaMenu() {
             {/* Left Side - Categories List */}
             <div className="w-40 border-r border-gray-100">
               {/* Popular Section */}
-              <div 
+              <div
                 className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors border-b border-gray-50"
                 onMouseEnter={() => handleCategoryMouseEnter('popular')}
               >
@@ -271,7 +174,7 @@ export default function ProductsMegaMenu() {
                   </div>
                   <div className="flex-1">
                     <div className="text-xs font-semibold text-gray-800">Popular</div>
-                    <div className="text-xs text-gray-500">{featuredProducts.length} items</div>
+                    <div className="text-xs text-gray-500">{featuredCategories.length} categories</div>
                   </div>
                   <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -280,24 +183,19 @@ export default function ProductsMegaMenu() {
               </div>
 
               {/* Category List */}
-              {categories.map((category, index) => (
-                <div 
-                  key={category.name}
+              {productCategories.map((category, index) => (
+                <div
+                  key={category.id}
                   className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors border-b border-gray-50"
-                  onMouseEnter={() => handleCategoryMouseEnter(category.name)}
+                  onMouseEnter={() => handleCategoryMouseEnter(category.id)}
                 >
                   <div className="flex items-center space-x-2">
-                    <div className={`w-5 h-5 bg-gradient-to-br ${
-                      index === 0 ? 'from-blue-500 to-purple-600' :
-                      index === 1 ? 'from-purple-500 to-pink-600' :
-                      index === 2 ? 'from-pink-500 to-red-600' :
-                      'from-green-500 to-blue-600'
-                    } rounded flex items-center justify-center`}>
+                    <div className={`w-5 h-5 bg-gradient-to-br ${category.color} rounded flex items-center justify-center`}>
                       <span className="text-white text-xs">{category.icon}</span>
                     </div>
                     <div className="flex-1">
                       <div className="text-xs font-semibold text-gray-800">{category.name}</div>
-                      <div className="text-xs text-gray-500">{category.products.length} items</div>
+                      <div className="text-xs text-gray-500">{category.productCount} products</div>
                     </div>
                     <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -307,7 +205,7 @@ export default function ProductsMegaMenu() {
               ))}
 
               {/* View All */}
-              <Link 
+              <Link
                 href="/products"
                 className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors flex items-center space-x-2"
               >
@@ -324,8 +222,8 @@ export default function ProductsMegaMenu() {
               </Link>
             </div>
 
-            {/* Right Side - Product Details */}
-            <div 
+            {/* Right Side - Category Details */}
+            <div
               className="w-40 bg-gray-50/50 min-h-[300px] relative"
               onMouseEnter={handleRightPanelMouseEnter}
               onMouseLeave={handleRightPanelMouseLeave}
@@ -337,20 +235,20 @@ export default function ProductsMegaMenu() {
                       Most Popular
                     </div>
                     <div className="space-y-1">
-                      {featuredProducts.slice(0, 6).map((product) => (
+                      {featuredCategories.slice(0, 6).map((category) => (
                         <Link
-                          key={product.id}
-                          href={product.path}
+                          key={category.id}
+                          href={category.path}
                           className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
                         >
-                          <div className={`w-4 h-4 bg-gradient-to-br ${product.color} rounded flex items-center justify-center flex-shrink-0`}>
-                            <span className="text-white text-xs">{product.icon}</span>
+                          <div className={`w-4 h-4 bg-gradient-to-br ${category.color} rounded flex items-center justify-center flex-shrink-0`}>
+                            <span className="text-white text-xs">{category.icon}</span>
                           </div>
                           <div className="flex-1 min-w-0">
                             <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                              {product.name}
+                              {category.name}
                             </h5>
-                            <p className="text-xs text-gray-500"></p>
+                            <p className="text-xs text-gray-500 truncate">{category.description}</p>
                           </div>
                           <div className="text-xs text-orange-500 font-bold">🔥</div>
                         </Link>
@@ -359,33 +257,27 @@ export default function ProductsMegaMenu() {
                   </div>
                 )}
 
-                {categories.map((category) => (
-                  hoveredCategory === category.name && (
-                    <div key={category.name} className="h-full">
+                {productCategories.map((category) => (
+                  hoveredCategory === category.id && (
+                    <div key={category.id} className="h-full">
                       <div className="text-xs font-semibold text-gray-700 mb-2 pb-1 border-b border-gray-200">
                         {category.name}
                       </div>
-                      <div className="text-xs text-gray-500 mb-2"></div>
+                      <div className="text-xs text-gray-500 mb-2">{category.description}</div>
                       <div className="space-y-1">
-                        {category.products.map((product) => (
+                        {category.subcategories.map((subcategory, index) => (
                           <Link
-                            key={product.id}
-                            href={product.path}
+                            key={`${category.id}-${index}`}
+                            href={subcategory.path}
                             className="group flex items-center space-x-2 p-1.5 rounded hover:bg-white hover:shadow-sm transition-all duration-200 cursor-pointer"
                           >
-                            <div className={`w-4 h-4 bg-gradient-to-br ${product.color} rounded flex items-center justify-center flex-shrink-0`}>
-                              <span className="text-white text-xs">{product.icon}</span>
+                            <div className={`w-4 h-4 bg-gradient-to-br ${category.color} rounded flex items-center justify-center flex-shrink-0`}>
+                              <span className="text-white text-xs">{category.icon}</span>
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between">
-                                <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
-                                  {product.name}
-                                </h5>
-                                {product.popular && (
-                                  <span className="text-xs text-orange-500 font-bold ml-1">🔥</span>
-                                )}
-                              </div>
-                              <p className="text-xs text-gray-500"></p>
+                              <h5 className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors text-xs truncate">
+                                {subcategory.name}
+                              </h5>
                             </div>
                           </Link>
                         ))}

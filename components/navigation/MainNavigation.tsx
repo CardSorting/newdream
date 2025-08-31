@@ -6,6 +6,11 @@ import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { AuthButton } from '../AuthButton';
 import ProductsMegaMenu from './ProductsMegaMenu';
+import MockupsMegaMenu from './MockupsMegaMenu';
+import AccessoriesMegaMenu from './AccessoriesMegaMenu';
+import ApparelMegaMenu from './ApparelMegaMenu';
+import PrintMegaMenu from './PrintMegaMenu';
+import PlaymatsMegaMenu from './PlaymatsMegaMenu';
 
 const navigationItems = [
   { 
@@ -76,33 +81,66 @@ export default function MainNavigation() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-2">
-            {isAuthenticated && navigationItems.map((item) => {
-              const isActive = pathname === item.href || 
-                (item.href === '/mockup' && pathname.startsWith('/mockup'));
-              
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`group relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:scale-105 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-200 shadow-lg border border-purple-500/30'
-                      : 'text-gray-300 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/20'
-                  }`}
-                >
-                  <div className="flex items-center space-x-2">
-                    <span className="text-lg">{item.icon}</span>
-                    <div>
-                      <div className="font-semibold">{item.name}</div>
-                      <div className="text-xs opacity-70">{item.description}</div>
-                    </div>
-                  </div>
-                  {isActive && (
-                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"></div>
-                  )}
-                </Link>
-              );
-            })}
+            {/* Show navigation for authenticated users */}
+            {isAuthenticated && (
+              <>
+                {/* Main Navigation Items */}
+                {navigationItems.map((item) => {
+                  const isActive = pathname === item.href ||
+                    (item.href === '/mockup' && pathname.startsWith('/mockup'));
+
+                  // Special handling for Mockups - use mega menu
+                  if (item.name === 'Mockups') {
+                    return (
+                      <div key={item.name} className="relative">
+                        <div className={`group relative ${
+                          isActive
+                            ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-200 shadow-lg border border-purple-500/30 rounded-xl'
+                            : ''
+                        }`}>
+                          <MockupsMegaMenu />
+                          {isActive && (
+                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"></div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className={`group relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:scale-105 ${
+                        isActive
+                          ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-200 shadow-lg border border-purple-500/30'
+                          : 'text-gray-300 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/20'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2">
+                        <span className="text-lg">{item.icon}</span>
+                        <div>
+                          <div className="font-semibold">{item.name}</div>
+                          <div className="text-xs opacity-70">{item.description}</div>
+                        </div>
+                      </div>
+                      {isActive && (
+                        <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"></div>
+                      )}
+                    </Link>
+                  );
+                })}
+
+                {/* Separator */}
+                <div className="h-6 w-px bg-white/20"></div>
+              </>
+            )}
+
+            {/* Parent Category Mega Menus - Show for both authenticated and non-authenticated users */}
+            <AccessoriesMegaMenu />
+            <ApparelMegaMenu />
+            <PrintMegaMenu />
+            <PlaymatsMegaMenu />
           </nav>
 
           {/* Auth Section */}
